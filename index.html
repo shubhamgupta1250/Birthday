@@ -509,9 +509,16 @@
                         <span class="text-xs font-bold uppercase tracking-widest text-pink-500">Captured Moments</span>
                         <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mt-1">Golden Memory Scrapbook</h2>
                     </div>
-                    <p class="text-sm max-w-md" style="color: var(--text-secondary);">
-                        Click any Polaroid snapshot to open the full memory card and story behind the moment.
-                    </p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="openMemoryEditorModal(-1)" class="glass-panel px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:scale-105 transition border border-pink-400/30">
+                            <i data-lucide="plus-circle" class="w-4 h-4 text-pink-500"></i>
+                            <span>Add Memory</span>
+                        </button>
+                        <button onclick="openShareBuilderModal('memories')" class="btn-gradient px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                            <span>Share Memories Link</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 pt-2">
@@ -635,96 +642,164 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- GRAND HAPPY BIRTHDAY CELEBRATION POP-UP MODAL (Triggers on Blow Out)  -->
+    <!-- STAGE 3 GRAND POP-UP MODAL: "HAPPY BIRTHDAY [NAME]!"                  -->
     <!-- ===================================================================== -->
-    <div id="birthday-popup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-md">
-        <div class="glass-panel rounded-[2.25rem] max-w-lg w-full p-7 sm:p-10 text-center relative animate-fade-up border-2 border-amber-400/50 shadow-2xl" style="background: var(--glass-bg);">
-            <button onclick="closeBirthdayPopup()" class="absolute top-5 right-5 w-9 h-9 rounded-full flex items-center justify-center hover:bg-black/10 transition" aria-label="Close popup">
-                <i data-lucide="x" class="w-5 h-5"></i>
+    <div id="birthday-popup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+        <div class="glass-panel rounded-[2.25rem] max-w-lg w-full p-7 sm:p-10 text-center relative animate-fade-up border-2 border-pink-400/40" style="background: var(--glass-bg);">
+            <button onclick="closeBirthdayPopup()" class="absolute top-5 right-5 w-9 h-9 rounded-full flex items-center justify-center hover:bg-black/10 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
             </button>
 
-            <div class="text-4xl sm:text-5xl mb-4 animate-bounce">🎂🥂🎉</div>
+            <div class="w-20 h-20 mx-auto rounded-full btn-gradient flex items-center justify-center text-4xl shadow-xl mb-5 animate-bounce">
+                🎂
+            </div>
 
-            <span id="popup-chapter-badge" class="inline-block px-3.5 py-1 rounded-full btn-gradient text-white text-xs font-bold uppercase tracking-widest shadow mb-3">
+            <div id="popup-chapter-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-amber-500/15 text-amber-600 dark:text-amber-400 mb-3">
                 Chapter 25 ✨
-            </span>
+            </div>
 
-            <h2 class="font-serif-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-3">
+            <h2 class="font-serif-display text-3xl sm:text-5xl font-extrabold leading-tight mb-3">
                 Happy Birthday,<br>
-                <span id="popup-name-display" class="text-gradient italic pr-1">Shubham!</span>
+                <span id="popup-name-display" class="text-gradient italic">Shubham!</span>
             </h2>
 
             <p id="popup-custom-msg" class="text-sm sm:text-base leading-relaxed mb-7" style="color: var(--text-secondary);">
-                Your wish has been sent to the stars! May this new chapter bring you endless laughter, unforgettable adventures, and everything you’ve been dreaming of.
+                Wishing you a year overflowing with golden moments, spontaneous adventures, belly laughs, and every dream your heart has been quietly wishing for.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button onclick="enterFullCelebration()" class="w-full sm:w-auto btn-gradient px-7 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl">
-                    <span>Enter Your Birthday Celebration</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <button onclick="closeBirthdayPopup()" class="w-full sm:w-auto btn-gradient px-7 py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Explore Memories & Wishes</span>
                 </button>
-                <button onclick="launchMegaConfetti()" class="w-full sm:w-auto glass-panel px-5 py-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-1.5 hover:scale-105 transition">
-                    <span>More Confetti</span>
-                    <span>🎊</span>
+                <button onclick="launchMegaConfetti()" class="w-full sm:w-auto glass-panel px-5 py-3.5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-1.5 hover:scale-105 transition">
+                    <i data-lucide="party-popper" class="w-4 h-4 text-pink-500"></i>
+                    <span>More Confetti!</span>
                 </button>
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- CREATE & SHARE PERSONALIZED LINK MODAL                                -->
+    <!-- CREATE & SHARE PERSONALIZED LINK MODAL (ALL-IN-ONE CUSTOMIZER)        -->
     <!-- ===================================================================== -->
-    <div id="share-builder-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
-        <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 relative animate-fade-up my-auto" style="background: var(--glass-bg);">
+    <div id="share-builder-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-sm overflow-y-auto">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-5 sm:p-8 relative animate-fade-up my-auto max-h-[92vh] overflow-y-auto" style="background: var(--glass-bg);">
             <button onclick="closeShareBuilderModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/10 transition">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
 
-            <div class="flex items-center gap-3 mb-5">
-                <span class="w-10 h-10 rounded-2xl btn-gradient flex items-center justify-center text-white shadow">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="w-10 h-10 rounded-2xl btn-gradient flex items-center justify-center text-white shadow shrink-0">
                     <i data-lucide="share-2" class="w-5 h-5"></i>
                 </span>
                 <div>
                     <h3 class="font-serif-display text-xl sm:text-2xl font-bold">Create Shareable Birthday Link</h3>
-                    <p class="text-xs" style="color: var(--text-secondary);">When they open your link: Countdown → Blow Candles → Song & Pop-up!</p>
+                    <p class="text-xs" style="color: var(--text-secondary);">Everything below is encoded into your link: Countdown → Blow Candles → Song & Pop-up → Custom Memories & Wishes!</p>
                 </div>
             </div>
 
+            <!-- Studio Section Tabs -->
+            <div class="flex flex-wrap gap-2 mb-5 border-b pb-3" style="border-color: var(--glass-border);">
+                <button type="button" id="tab-btn-basics" onclick="switchStudioTab('basics')" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold btn-gradient shadow-sm">
+                    1. Basics & Timer
+                </button>
+                <button type="button" id="tab-btn-memories" onclick="switchStudioTab('memories')" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold glass-panel">
+                    2. Golden Memories (<span id="studio-mem-count">4</span>)
+                </button>
+                <button type="button" id="tab-btn-wishes" onclick="switchStudioTab('wishes')" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold glass-panel">
+                    3. Wishes & Theme
+                </button>
+            </div>
+
             <form onsubmit="applyAndGenerateShareLink(event)" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Birthday Person's Name</label>
-                        <input type="text" id="share-name-input" value="Shubham" required placeholder="e.g., Shubham" class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                <!-- TAB 1: BASICS, TIMER & GIFT -->
+                <div id="studio-panel-basics" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Birthday Person's Name</label>
+                            <input type="text" id="share-name-input" value="Shubham" required placeholder="e.g., Shubham" class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Age / Chapter</label>
+                            <input type="number" id="share-age-input" value="25" min="1" max="120" required class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                        </div>
                     </div>
+
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Age / Chapter</label>
-                        <input type="number" id="share-age-input" value="25" min="1" max="120" required class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Countdown Mode</label>
+                        <div class="grid grid-cols-3 gap-2 mb-2">
+                            <button type="button" data-preset="5sec" onclick="setCountdownPreset('5sec', this)" class="preset-btn px-2.5 py-2 rounded-xl border text-xs font-semibold bg-pink-500/15 border-pink-500 text-pink-600 dark:text-pink-300">5s Demo</button>
+                            <button type="button" data-preset="now" onclick="setCountdownPreset('now', this)" class="preset-btn px-2.5 py-2 rounded-xl border text-xs font-semibold glass-panel">0s (Candles Now)</button>
+                            <button type="button" data-preset="custom" onclick="setCountdownPreset('custom', this)" class="preset-btn px-2.5 py-2 rounded-xl border text-xs font-semibold glass-panel">Custom Date/Time</button>
+                        </div>
+                        <input type="datetime-local" id="share-datetime-input" class="hidden w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Gift Voucher Title</label>
+                        <input type="text" id="share-gift-input" value="Candlelight Dinner & Rooftop Cocktails" class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Personal Pop-up & Hero Message</label>
+                        <textarea id="share-msg-input" rows="2" class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400 resize-none" style="border-color: var(--glass-border);">Wishing you a year overflowing with golden moments, spontaneous adventures, and endless laughter!</textarea>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Countdown Mode</label>
-                    <div class="grid grid-cols-3 gap-2 mb-2">
-                        <button type="button" onclick="setCountdownPreset('5sec')" class="preset-btn px-2.5 py-2 rounded-xl border text-xs font-semibold bg-pink-500/15 border-pink-500 text-pink-600 dark:text-pink-300">5s Demo</button>
-                        <button type="button" onclick="setCountdownPreset('now')" class="preset-btn px-2.5 py-2 rounded-xl border text-xs font-semibold glass-panel">0s (Candles Now)</button>
-                        <button type="button" onclick="setCountdownPreset('custom')" class="preset-btn px-2.5 py-2 rounded-xl border text-xs font-semibold glass-panel">Custom Date/Time</button>
+                <!-- TAB 2: GOLDEN MEMORIES SCRAPBOOK EDITOR -->
+                <div id="studio-panel-memories" class="hidden space-y-3">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs" style="color: var(--text-secondary);">Customize every Polaroid photo, title, date, and story included in the shared link.</p>
+                        <button type="button" onclick="addStudioMemoryCard()" class="btn-gradient px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 shrink-0">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>Add Photo</span>
+                        </button>
                     </div>
-                    <input type="datetime-local" id="share-datetime-input" class="hidden w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                    <div id="studio-memories-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                        <!-- Memory editor cards injected via JS -->
+                    </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Gift Voucher Title</label>
-                    <input type="text" id="share-gift-input" value="Candlelight Dinner & Rooftop Cocktails" class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                <!-- TAB 3: GUESTBOOK WISHES & THEME -->
+                <div id="studio-panel-wishes" class="hidden space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Default Theme for Recipient</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" data-theme-opt="gold" onclick="selectStudioTheme('gold')" class="studio-theme-btn px-3 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 bg-amber-500/15 border-amber-500">
+                                <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-amber-400 to-pink-400"></span>
+                                <span>Sunset Gold</span>
+                            </button>
+                            <button type="button" data-theme-opt="neon" onclick="selectStudioTheme('neon')" class="studio-theme-btn px-3 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 glass-panel">
+                                <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-indigo-900 to-cyan-400"></span>
+                                <span>Midnight Neon</span>
+                            </button>
+                            <button type="button" data-theme-opt="pastel" onclick="selectStudioTheme('pastel')" class="studio-theme-btn px-3 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 glass-panel">
+                                <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-sky-300 to-pink-300"></span>
+                                <span>Pastel Dream</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="block text-xs font-semibold uppercase tracking-wider">Featured Guestbook Wishes in Link</label>
+                            <button type="button" onclick="addStudioWishItem()" class="text-xs font-bold text-pink-500 hover:underline flex items-center gap-1">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Wish
+                            </button>
+                        </div>
+                        <div id="studio-wishes-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+                            <!-- Editable initial wishes injected via JS -->
+                        </div>
+                    </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Personal Pop-up Message</label>
-                    <textarea id="share-msg-input" rows="2" class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400 resize-none" style="border-color: var(--glass-border);">Wishing you a year overflowing with golden moments, spontaneous adventures, and endless laughter!</textarea>
-                </div>
-
-                <!-- Generated Shareable URL Box -->
+                <!-- Generated Shareable URL Box (Always Visible at Bottom of Studio) -->
                 <div class="p-3.5 rounded-2xl bg-black/5 dark:bg-white/5 border space-y-2.5" style="border-color: var(--glass-border);">
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-pink-500">Your Personalized Share Link</div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-pink-500">All-in-One Personalized Share Link</span>
+                        <span id="link-summary-badge" class="text-[11px] font-semibold opacity-75">4 Memories • 4 Wishes</span>
+                    </div>
                     <input type="text" id="generated-share-url" readonly class="w-full px-3 py-2 rounded-lg bg-white/80 dark:bg-black/30 text-xs font-mono select-all border" style="border-color: var(--glass-border);">
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" onclick="copyGeneratedLink()" class="btn-gradient py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow">
@@ -739,8 +814,75 @@
                 </div>
 
                 <button type="submit" class="w-full glass-panel py-3 rounded-xl font-bold text-xs sm:text-sm hover:scale-[1.01] transition">
-                    Preview This Link Flow Right Now ✨
+                    Save & Preview Full Flow Right Now ✨
                 </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- QUICK SINGLE POLAROID MEMORY EDITOR MODAL (Edit/Add Directly on Card) -->
+    <!-- ===================================================================== -->
+    <div id="memory-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-7 relative animate-fade-up" style="background: var(--glass-bg);">
+            <button onclick="closeMemoryEditorModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/10 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <h3 id="mem-modal-heading" class="font-serif-display text-2xl font-bold mb-1">Edit Polaroid Memory</h3>
+            <p class="text-xs mb-4" style="color: var(--text-secondary);">Changes update immediately and are automatically included in your shareable link.</p>
+
+            <form onsubmit="saveSingleMemoryEdit(event)" class="space-y-3.5">
+                <input type="hidden" id="mem-edit-index" value="-1">
+
+                <!-- Live Thumbnail Preview -->
+                <div class="overflow-hidden rounded-2xl aspect-[16/9] bg-slate-200 border relative" style="border-color: var(--glass-border);">
+                    <img id="mem-edit-preview" src="" alt="Preview" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Quick Preset Photo Picker -->
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Quick Celebration Photo Presets</label>
+                    <div id="preset-photo-strip" class="grid grid-cols-5 gap-1.5">
+                        <!-- Preset thumbnails injected via JS -->
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Custom Image URL</label>
+                    <input type="url" id="mem-edit-image" required placeholder="https://..." oninput="updateMemoryModalPreview()" class="w-full px-3.5 py-2 rounded-xl border bg-white/75 dark:bg-black/20 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Memory Title</label>
+                        <input type="text" id="mem-edit-title" required placeholder="e.g., Rooftop Party" class="w-full px-3.5 py-2 rounded-xl border bg-white/75 dark:bg-black/20 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Date / Milestone</label>
+                        <input type="text" id="mem-edit-date" required placeholder="e.g., Dec 2026" class="w-full px-3.5 py-2 rounded-xl border bg-white/75 dark:bg-black/20 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Location / Tag</label>
+                    <input type="text" id="mem-edit-location" placeholder="e.g., Goa Beachfront" class="w-full px-3.5 py-2 rounded-xl border bg-white/75 dark:bg-black/20 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Memory Story</label>
+                    <textarea id="mem-edit-story" rows="2" placeholder="Write the story behind this moment..." class="w-full px-3.5 py-2 rounded-xl border bg-white/75 dark:bg-black/20 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400 resize-none" style="border-color: var(--glass-border);"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <button type="button" id="mem-delete-btn" onclick="deleteSingleMemory()" class="px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-500 hover:bg-rose-500/10 transition">
+                        Delete
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closeMemoryEditorModal()" class="glass-panel px-4 py-2.5 rounded-xl text-xs font-semibold">Cancel</button>
+                        <button type="submit" class="btn-gradient px-5 py-2.5 rounded-xl text-xs font-bold shadow">Save Memory</button>
+                    </div>
+                </div>
             </form>
         </div>
     </div>
@@ -810,12 +952,131 @@
             gift: "Candlelight Dinner & Rooftop Cocktails",
             message: "Wishing you a year overflowing with golden moments, spontaneous adventures, belly laughs, and every dream your heart has been quietly wishing for.",
             targetTimestamp: null,
-            countdownMode: "5sec" // '5sec', 'now', or 'custom'
+            countdownMode: "5sec", // '5sec', 'now', or 'custom'
+            theme: "gold"
         };
+
+        const presetMemoryPhotos = [
+            { label: "Party Lights", url: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" },
+            { label: "Beach Sunset", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" },
+            { label: "Sparklers", url: "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=800&q=80" },
+            { label: "Celebration Toast", url: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80" },
+            { label: "Birthday Cake", url: "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=800&q=80" }
+        ];
+
+        const defaultMemoriesData = [
+            {
+                title: "Golden Hour Rooftop",
+                date: "August 2025",
+                location: "Sunset Lounge",
+                rotation: "-2.5deg",
+                image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/600x450/fde68a/78350f?text=Golden+Hour+Celebration",
+                story: "Dancing under warm fairy lights until midnight and talking about all the big adventures planned for the year ahead."
+            },
+            {
+                title: "Coastal Roadtrip",
+                date: "October 2025",
+                location: "Pacific Highway",
+                rotation: "2deg",
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/600x450/fbcfe8/831843?text=Coastal+Roadtrip",
+                story: "Windows down, favorite playlist blasting, and stopping at every scenic overlook for iced lattes and photos."
+            },
+            {
+                title: "Midnight Sparklers",
+                date: "New Year's Eve",
+                location: "City Overlook",
+                rotation: "-1.5deg",
+                image: "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/600x450/e9d5ff/4c1d95?text=Midnight+Sparklers",
+                story: "Starting the year surrounded by the best people and endless laughter under a sky full of fireworks."
+            },
+            {
+                title: "Sunday Brunch Club",
+                date: "March 2026",
+                location: "The Glasshouse Cafe",
+                rotation: "2.8deg",
+                image: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/600x450/fed7aa/7c2d12?text=Sunday+Brunch+Club",
+                story: "Three hours of storytelling, warm pastries, and celebrating all your incredible milestones."
+            }
+        ];
+
+        let memoriesData = JSON.parse(JSON.stringify(defaultMemoriesData));
+
+        let wishesData = [
+            {
+                id: 1,
+                author: "Maya Lin",
+                relation: "Best Friend",
+                message: "Happy Birthday to my favorite human! Thank you for always bringing sunshine, chaos, and the best advice wherever you go. Let's make this your best year yet!",
+                emoji: "🥂",
+                likes: 12,
+                liked: false,
+                color: "from-amber-400 to-pink-500"
+            },
+            {
+                id: 2,
+                author: "Liam & Noah",
+                relation: "Friends",
+                message: "Another year older, still the life of every party! Wishing you endless happiness, great food, and an unforgettable birthday week.",
+                emoji: "🎂",
+                likes: 9,
+                liked: false,
+                color: "from-blue-400 to-indigo-500"
+            },
+            {
+                id: 3,
+                author: "Elena Rostova",
+                relation: "Travel Buddy",
+                message: "Here is to more passport stamps, spontaneous weekend getaways, and laughing until our stomachs hurt. Happy Birthday superstar!",
+                emoji: "✨",
+                likes: 15,
+                liked: false,
+                color: "from-purple-400 to-pink-500"
+            },
+            {
+                id: 4,
+                author: "Family",
+                relation: "With Love",
+                message: "Watching you grow into the kind, brilliant, and radiant person you are today is our greatest joy. We love you endlessly!",
+                emoji: "💖",
+                likes: 24,
+                liked: false,
+                color: "from-rose-400 to-amber-500"
+            }
+        ];
 
         let countdownInterval = null;
         let micStream = null;
         let micAnimationId = null;
+
+        // Unicode-safe Base64 encoding/decoding for rich shareable links
+        function encodePayload(obj) {
+            try {
+                const json = JSON.stringify(obj);
+                const bytes = new TextEncoder().encode(json);
+                let binString = "";
+                bytes.forEach(b => { binString += String.fromCharCode(b); });
+                return btoa(binString).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            } catch (e) {
+                return "";
+            }
+        }
+
+        function decodePayload(str) {
+            try {
+                let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                const binString = atob(b64);
+                const bytes = new Uint8Array(binString.length);
+                for (let i = 0; i < binString.length; i++) bytes[i] = binString.charCodeAt(i);
+                return JSON.parse(new TextDecoder().decode(bytes));
+            } catch (e) {
+                return null;
+            }
+        }
 
         function parseURLParams() {
             const params = new URLSearchParams(window.location.search);
@@ -831,6 +1092,50 @@
             if (params.has('msg') && params.get('msg').trim()) {
                 appState.message = params.get('msg').trim();
             }
+            if (params.has('theme') && ['gold', 'neon', 'pastel'].includes(params.get('theme'))) {
+                appState.theme = params.get('theme');
+                setTheme(appState.theme, true);
+            }
+
+            // Decode custom Golden Memories from shareable URL
+            if (params.has('m')) {
+                const decodedMemories = decodePayload(params.get('m'));
+                if (Array.isArray(decodedMemories) && decodedMemories.length > 0) {
+                    const rotations = ["-2.5deg", "2deg", "-1.5deg", "2.8deg"];
+                    memoriesData = decodedMemories.map((item, idx) => ({
+                        title: item.t || `Memory #${idx + 1}`,
+                        date: item.d || "Special Day",
+                        location: item.l || "Celebration",
+                        image: item.i || presetMemoryPhotos[idx % presetMemoryPhotos.length].url,
+                        story: item.s || "A cherished moment celebrated together.",
+                        rotation: rotations[idx % rotations.length],
+                        fallback: `https://placehold.co/600x450/fde68a/78350f?text=${encodeURIComponent(item.t || 'Memory')}`
+                    }));
+                }
+            }
+
+            // Decode custom Wishes from shareable URL
+            if (params.has('w')) {
+                const decodedWishes = decodePayload(params.get('w'));
+                if (Array.isArray(decodedWishes) && decodedWishes.length > 0) {
+                    const colors = [
+                        "from-amber-400 to-pink-500",
+                        "from-blue-400 to-indigo-500",
+                        "from-purple-400 to-pink-500",
+                        "from-rose-400 to-amber-500"
+                    ];
+                    wishesData = decodedWishes.map((w, idx) => ({
+                        id: idx + 1,
+                        author: w.a || "Friend",
+                        relation: w.r || "With Love",
+                        message: w.m || "Happy Birthday!",
+                        emoji: w.e || "🥂",
+                        likes: 10 + idx * 3,
+                        liked: false,
+                        color: colors[idx % colors.length]
+                    }));
+                }
+            }
 
             if (params.has('mode') && params.get('mode') === 'now') {
                 appState.countdownMode = 'now';
@@ -845,7 +1150,6 @@
                     appState.targetTimestamp = Date.now() + 5000;
                 }
             } else {
-                // Default 5-second dramatic teaser countdown on fresh load
                 appState.countdownMode = '5sec';
                 appState.targetTimestamp = Date.now() + 5000;
             }
@@ -940,144 +1244,12 @@
         }
 
         // --- INTERACTIVE CANDLE BLOWING + MIC DETECTION ---
-        const memoriesData = [
-            {
-                title: "Golden Hour Rooftop",
-                date: "August 2025",
-                location: "Sunset Lounge",
-                rotation: "-2.5deg",
-                image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80",
-                fallback: "https://placehold.co/600x450/fde68a/78350f?text=Golden+Hour+Celebration",
-                story: "Dancing under warm fairy lights until midnight and talking about all the big adventures planned for the year ahead."
-            },
-            {
-                title: "Coastal Roadtrip",
-                date: "October 2025",
-                location: "Pacific Highway",
-                rotation: "2deg",
-                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
-                fallback: "https://placehold.co/600x450/fbcfe8/831843?text=Coastal+Roadtrip",
-                story: "Windows down, favorite playlist blasting, and stopping at every scenic overlook for iced lattes and photos."
-            },
-            {
-                title: "Midnight Sparklers",
-                date: "New Year's Eve",
-                location: "City Overlook",
-                rotation: "-1.5deg",
-                image: "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=800&q=80",
-                fallback: "https://placehold.co/600x450/e9d5ff/4c1d95?text=Midnight+Sparklers",
-                story: "Starting the year surrounded by the best people and endless laughter under a sky full of fireworks."
-            },
-            {
-                title: "Sunday Brunch Club",
-                date: "March 2026",
-                location: "The Glasshouse Cafe",
-                rotation: "2.8deg",
-                image: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80",
-                fallback: "https://placehold.co/600x450/fed7aa/7c2d12?text=Sunday+Brunch+Club",
-                story: "Three hours of storytelling, warm pastries, and celebrating all your incredible milestones."
-            }
-        ];
-
-        let wishesData = [
-            {
-                id: 1,
-                author: "Maya Lin",
-                relation: "Best Friend",
-                message: "Happy Birthday to my favorite human! Thank you for always bringing sunshine, chaos, and the best advice wherever you go. Let's make this your best year yet!",
-                emoji: "🥂",
-                likes: 12,
-                liked: false,
-                color: "from-amber-400 to-pink-500"
-            },
-            {
-                id: 2,
-                author: "Liam & Noah",
-                relation: "Friends",
-                message: "Another year older, still the life of every party! Wishing you endless happiness, great food, and an unforgettable birthday week.",
-                emoji: "🎂",
-                likes: 9,
-                liked: false,
-                color: "from-blue-400 to-indigo-500"
-            },
-            {
-                id: 3,
-                author: "Elena Rostova",
-                relation: "Travel Buddy",
-                message: "Here is to more passport stamps, spontaneous weekend getaways, and laughing until our stomachs hurt. Happy Birthday superstar!",
-                emoji: "✨",
-                likes: 15,
-                liked: false,
-                color: "from-purple-400 to-pink-500"
-            },
-            {
-                id: 4,
-                author: "Family",
-                relation: "With Love",
-                message: "Watching you grow into the kind, brilliant, and radiant person you are today is our greatest joy. We love you endlessly!",
-                emoji: "💖",
-                likes: 24,
-                liked: false,
-                color: "from-rose-400 to-amber-500"
-            }
-        ];
-
         let selectedBadgeEmoji = "🥂";
         let candlesLit = [true, true, true, true, true];
         let isPlayingMusic = false;
         let melodyLoop = null;
         let synth = null;
-
-        function renderPolaroids() {
-            const grid = document.getElementById('polaroid-grid');
-            grid.innerHTML = memoriesData.map((item, idx) => `
-                <div onclick="openLightbox(${idx})" style="transform: rotate(${item.rotation});" class="polaroid-card cursor-pointer group">
-                    <div class="overflow-hidden rounded-xl aspect-[4/3] bg-slate-100 mb-3 relative">
-                        <img src="${item.image}" onerror="this.onerror=null;this.src='${item.fallback}'" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors flex items-center justify-center">
-                            <span class="opacity-0 group-hover:opacity-100 bg-white/90 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full shadow transition-opacity">View Memory</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-pink-500 mb-0.5">
-                        <span>${item.date}</span>
-                        <span>${item.location}</span>
-                    </div>
-                    <h3 class="font-serif-display text-lg font-bold text-slate-800">${item.title}</h3>
-                </div>
-            `).join('');
-        }
-
-        function renderWishWall() {
-            const grid = document.getElementById('wish-wall-grid');
-            document.getElementById('stat-wishes').textContent = wishesData.length;
-
-            grid.innerHTML = wishesData.map(wish => `
-                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-4 hover:translate-y-[-3px] transition-transform">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-9 h-9 rounded-full bg-gradient-to-tr ${wish.color} text-white font-bold text-xs flex items-center justify-center shadow-sm">
-                                    ${wish.author.slice(0, 2).toUpperCase()}
-                                </div>
-                                <div>
-                                    <div class="font-bold text-sm leading-tight">${wish.author}</div>
-                                    <div class="text-[11px]" style="color: var(--text-secondary);">${wish.relation || 'Friend'}</div>
-                                </div>
-                            </div>
-                            <span class="text-xl">${wish.emoji}</span>
-                        </div>
-                        <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">"${wish.message}"</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--glass-border);">
-                        <span class="text-[11px] opacity-60">Sent with love</span>
-                        <button onclick="toggleLikeWish(${wish.id})" class="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full transition ${wish.liked ? 'bg-pink-500/20 text-pink-500' : 'hover:bg-black/5 dark:hover:bg-white/10'}">
-                            <span>${wish.liked ? '❤️' : '🤍'}</span>
-                            <span>${wish.likes}</span>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
+        let celebrationUnlocked = false;
 
         function blowSingleCandle(index) {
             if (!candlesLit[index]) return;
@@ -1092,96 +1264,81 @@
                 smoke.classList.add('active');
             }
 
-            playPopSound(520 + index * 60);
-            checkAllCandlesOut();
+            playPopSound(420 + index * 55);
+            checkAllCandlesBlown();
         }
 
         function blowAllCandles() {
             candlesLit.forEach((isLit, idx) => {
                 if (isLit) {
-                    setTimeout(() => blowSingleCandle(idx), idx * 100);
+                    setTimeout(() => blowSingleCandle(idx), idx * 90);
                 }
             });
         }
 
-        function checkAllCandlesOut() {
-            if (candlesLit.every(lit => !lit)) {
-                stopMicDetection();
-                document.getElementById('blow-all-btn').classList.add('hidden');
-                document.getElementById('relight-btn').classList.remove('hidden');
-                document.getElementById('cake-instruction').textContent = "All candles blown out! Happy Birthday!!";
-
-                // 1. Auto-start the Happy Birthday Melody
-                if (!isPlayingMusic) {
-                    startBirthdayMelody();
-                }
-
-                // 2. Launch Multi-burst Confetti
-                launchMegaConfetti();
-
-                // 3. Reveal Full Celebration Content & Show Grand Birthday Pop-up Modal
-                setTimeout(() => {
-                    document.getElementById('cake-stage').classList.add('hidden');
-                    document.getElementById('cake-stage').classList.remove('flex');
-                    document.getElementById('celebration-content').classList.remove('hidden');
-                    triggerBirthdayPopup();
-                }, 650);
-            }
-        }
-
-        function triggerBirthdayPopup() {
-            const modal = document.getElementById('birthday-popup-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            launchMegaConfetti();
-        }
-
-        function closeBirthdayPopup() {
-            const modal = document.getElementById('birthday-popup-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function enterFullCelebration() {
-            closeBirthdayPopup();
-            launchMegaConfetti();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
         function relightCandles() {
             candlesLit = [true, true, true, true, true];
+            celebrationUnlocked = false;
             for (let i = 0; i < 5; i++) {
                 const flame = document.getElementById(`flame-${i}`);
                 const smoke = document.getElementById(`smoke-${i}`);
                 if (flame) flame.classList.remove('extinguished');
                 if (smoke) smoke.classList.remove('active');
             }
-            document.getElementById('blow-all-btn').classList.remove('hidden');
-            document.getElementById('relight-btn').classList.add('hidden');
-            document.getElementById('cake-instruction').textContent = "Tap each glowing candle to blow it out, use your mic, or tap the button below!";
+            const blowAllBtn = document.getElementById('blow-all-btn');
+            const relightBtn = document.getElementById('relight-btn');
+            if (blowAllBtn) blowAllBtn.classList.remove('hidden');
+            if (relightBtn) relightBtn.classList.add('hidden');
+        }
+
+        function checkAllCandlesBlown() {
+            if (candlesLit.every(lit => !lit) && !celebrationUnlocked) {
+                celebrationUnlocked = true;
+                stopMicBlowDetection();
+
+                const blowAllBtn = document.getElementById('blow-all-btn');
+                const relightBtn = document.getElementById('relight-btn');
+                if (blowAllBtn) blowAllBtn.classList.add('hidden');
+                if (relightBtn) relightBtn.classList.remove('hidden');
+
+                setTimeout(() => {
+                    // Transition from Stage 2 (Cake) -> Stage 3 (Song + Happy Birthday Pop-up + Full Site)
+                    const cakeStage = document.getElementById('cake-stage');
+                    cakeStage.classList.add('hidden');
+                    cakeStage.classList.remove('flex');
+
+                    document.getElementById('celebration-content').classList.remove('hidden');
+                    startBirthdayMelody();
+                    launchMegaConfetti();
+                    triggerBirthdayPopup();
+                }, 650);
+            }
         }
 
         async function enableMicBlowDetection() {
             try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                micStream = stream;
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showToast("🎙️", "Microphone not supported in this browser—tap the button to blow!");
+                    return;
+                }
+                micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const source = audioCtx.createMediaStreamSource(stream);
+                const source = audioCtx.createMediaStreamSource(micStream);
                 const analyser = audioCtx.createAnalyser();
                 analyser.fftSize = 256;
                 source.connect(analyser);
 
                 document.getElementById('mic-status-bar').classList.remove('hidden');
-                document.getElementById('enable-mic-btn').classList.add('hidden');
-
                 const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
                 function detectBlow() {
                     if (!micStream) return;
                     analyser.getByteFrequencyData(dataArray);
                     let sum = 0;
                     for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
-                    const average = sum / dataArray.length;
-                    if (average > 48) {
+                    const avg = sum / dataArray.length;
+
+                    if (avg > 48) {
                         blowAllCandles();
                         return;
                     }
@@ -1189,25 +1346,110 @@
                 }
                 detectBlow();
             } catch (err) {
-                showToast("🌬️", "Mic unavailable — tap 'Blow Out All Candles' button!");
+                showToast("🌬️", "Tap 'Blow Out All Candles' or click each candle!");
             }
         }
 
-        function stopMicDetection() {
-            if (micAnimationId) cancelAnimationFrame(micAnimationId);
+        function stopMicBlowDetection() {
+            if (micAnimationId) {
+                cancelAnimationFrame(micAnimationId);
+                micAnimationId = null;
+            }
             if (micStream) {
                 micStream.getTracks().forEach(track => track.stop());
                 micStream = null;
             }
-            document.getElementById('mic-status-bar').classList.add('hidden');
+            const statusBar = document.getElementById('mic-status-bar');
+            if (statusBar) statusBar.classList.add('hidden');
         }
 
-        // --- SHAREABLE LINK BUILDER ---
-        function openShareBuilderModal() {
+        function triggerBirthdayPopup() {
+            const modal = document.getElementById('birthday-popup-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            launchMegaConfetti();
+            lucide.createIcons();
+        }
+
+        function closeBirthdayPopup() {
+            const modal = document.getElementById('birthday-popup-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderPolaroids() {
+            const grid = document.getElementById('polaroid-grid');
+            grid.innerHTML = memoriesData.map((item, idx) => `
+                <div onclick="openLightbox(${idx})" style="transform: rotate(${item.rotation});" class="polaroid-card cursor-pointer group relative">
+                    <button type="button" onclick="event.stopPropagation(); openMemoryEditorModal(${idx})" title="Customize Photo, Title & Date" class="absolute top-5 right-5 z-20 bg-white/95 hover:bg-pink-500 hover:text-white text-slate-800 text-[11px] font-bold px-2.5 py-1.5 rounded-full shadow-md flex items-center gap-1 transition">
+                        <i data-lucide="pencil" class="w-3 h-3"></i>
+                        <span>Edit</span>
+                    </button>
+                    <div class="overflow-hidden rounded-xl aspect-[4/3] bg-slate-100 mb-3 relative">
+                        <img src="${item.image}" onerror="this.onerror=null;this.src='${item.fallback}'" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 bg-white/90 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full shadow transition-opacity">View Story</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-pink-500 mb-0.5">
+                        <span>${item.date}</span>
+                        <span>${item.location}</span>
+                    </div>
+                    <h3 class="font-serif-display text-lg font-bold text-slate-800">${item.title}</h3>
+                </div>
+            `).join('');
+            lucide.createIcons();
             updateShareURLPreview();
+        }
+
+        function renderWishWall() {
+            const grid = document.getElementById('wish-wall-grid');
+            const statWishes = document.getElementById('stat-wishes');
+            if (statWishes) statWishes.textContent = wishesData.length;
+            if (!grid) return;
+
+            grid.innerHTML = wishesData.map(wish => `
+                <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between gap-4 transition hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-full bg-gradient-to-tr ${wish.color} text-white font-bold text-sm flex items-center justify-center shadow-sm">
+                                    ${wish.author.charAt(0).toUpperCase()}
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sm leading-tight">${wish.author}</div>
+                                    <div class="text-[11px] font-medium" style="color: var(--text-secondary);">${wish.relation}</div>
+                                </div>
+                            </div>
+                            <span class="text-xl">${wish.emoji}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">"${wish.message}"</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--glass-border);">
+                        <span class="text-[11px] font-medium opacity-60">Birthday Note</span>
+                        <button onclick="toggleLikeWish(${wish.id})" class="flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full transition ${wish.liked ? 'bg-pink-500/15 text-pink-500' : 'hover:bg-black/5 dark:hover:bg-white/10'}">
+                            <i data-lucide="heart" class="w-3.5 h-3.5 ${wish.liked ? 'fill-current' : ''}"></i>
+                            <span>${wish.likes}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+            updateShareURLPreview();
+        }
+        // --- SHAREABLE LINK BUILDER & STUDIO ---
+        function openShareBuilderModal(initialTab = 'basics') {
+            renderStudioMemoriesList();
+            renderStudioWishesList();
+            selectStudioTheme(appState.theme, false);
+            updateShareURLPreview();
+            switchStudioTab(initialTab);
             const modal = document.getElementById('share-builder-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            lucide.createIcons();
         }
 
         function closeShareBuilderModal() {
@@ -1216,15 +1458,260 @@
             modal.classList.remove('flex');
         }
 
-        function setCountdownPreset(mode) {
+        function switchStudioTab(tabName) {
+            ['basics', 'memories', 'wishes'].forEach(t => {
+                const panel = document.getElementById(`studio-panel-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.classList.add('btn-gradient', 'shadow-sm');
+                    btn.classList.remove('glass-panel');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.remove('btn-gradient', 'shadow-sm');
+                    btn.classList.add('glass-panel');
+                }
+            });
+        }
+
+        function renderStudioMemoriesList() {
+            const container = document.getElementById('studio-memories-list');
+            const countBadge = document.getElementById('studio-mem-count');
+            if (countBadge) countBadge.textContent = memoriesData.length;
+            if (!container) return;
+
+            container.innerHTML = memoriesData.map((mem, idx) => `
+                <div class="p-3 rounded-2xl border bg-white/50 dark:bg-black/15 space-y-2" style="border-color: var(--glass-border);">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <img src="${mem.image}" onerror="this.src='${mem.fallback}'" class="w-11 h-11 rounded-xl object-cover border" style="border-color: var(--glass-border);">
+                            <span class="text-xs font-bold text-pink-500">Polaroid #${idx + 1}</span>
+                        </div>
+                        ${memoriesData.length > 1 ? `
+                        <button type="button" onclick="removeStudioMemoryCard(${idx})" class="text-xs text-rose-500 hover:underline font-semibold">
+                            Remove
+                        </button>` : ''}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="text" value="${mem.title.replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'title', this.value)" placeholder="Memory Title" class="px-3 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
+                        <input type="text" value="${mem.date.replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'date', this.value)" placeholder="Date (e.g. Dec 2026)" class="px-3 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="url" value="${mem.image.replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'image', this.value)" placeholder="Image URL (https://...)" class="px-3 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
+                        <input type="text" value="${(mem.location || '').replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'location', this.value)" placeholder="Location / Tag" class="px-3 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
+                    </div>
+                    <input type="text" value="${(mem.story || '').replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'story', this.value)" placeholder="Short memory caption / story" class="w-full px-3 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
+                </div>
+            `).join('');
+        }
+
+        function updateStudioMemoryField(idx, field, value) {
+            if (!memoriesData[idx]) return;
+            memoriesData[idx][field] = value;
+            if (field === 'title') {
+                memoriesData[idx].fallback = `https://placehold.co/600x450/fde68a/78350f?text=${encodeURIComponent(value || 'Memory')}`;
+            }
+            renderPolaroids();
+            updateShareURLPreview();
+        }
+
+        function addStudioMemoryCard() {
+            const preset = presetMemoryPhotos[memoriesData.length % presetMemoryPhotos.length];
+            const rotations = ["-2.5deg", "2deg", "-1.5deg", "2.8deg"];
+            memoriesData.push({
+                title: "Unforgettable Day",
+                date: "December 2026",
+                location: "Celebration Spot",
+                rotation: rotations[memoriesData.length % rotations.length],
+                image: preset.url,
+                fallback: "https://placehold.co/600x450/fde68a/78350f?text=Unforgettable+Day",
+                story: "Another golden memory added to your birthday scrapbook!"
+            });
+            renderPolaroids();
+            renderStudioMemoriesList();
+            updateShareURLPreview();
+        }
+
+        function removeStudioMemoryCard(idx) {
+            if (memoriesData.length <= 1) return;
+            memoriesData.splice(idx, 1);
+            renderPolaroids();
+            renderStudioMemoriesList();
+            updateShareURLPreview();
+        }
+
+        function renderStudioWishesList() {
+            const container = document.getElementById('studio-wishes-list');
+            if (!container) return;
+            container.innerHTML = wishesData.map((w, idx) => `
+                <div class="p-2.5 rounded-xl border bg-white/50 dark:bg-black/15 space-y-1.5" style="border-color: var(--glass-border);">
+                    <div class="flex items-center gap-2">
+                        <input type="text" value="${w.author.replace(/"/g, '&quot;')}" oninput="updateStudioWishField(${idx}, 'author', this.value)" placeholder="Sender Name" class="flex-1 px-2.5 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs font-semibold" style="border-color: var(--glass-border);">
+                        <input type="text" value="${w.emoji}" oninput="updateStudioWishField(${idx}, 'emoji', this.value)" maxlength="2" class="w-10 text-center px-1 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
+                        ${wishesData.length > 1 ? `<button type="button" onclick="removeStudioWishItem(${idx})" class="text-xs text-rose-500 font-bold px-1.5">✕</button>` : ''}
+                    </div>
+                    <input type="text" value="${w.message.replace(/"/g, '&quot;')}" oninput="updateStudioWishField(${idx}, 'message', this.value)" placeholder="Birthday wish message..." class="w-full px-2.5 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
+                </div>
+            `).join('');
+        }
+
+        function updateStudioWishField(idx, field, value) {
+            if (!wishesData[idx]) return;
+            wishesData[idx][field] = value;
+            renderWishWall();
+            updateShareURLPreview();
+        }
+
+        function addStudioWishItem() {
+            wishesData.push({
+                id: Date.now(),
+                author: "Bestie",
+                relation: "VIP Guest",
+                message: "Wishing you the happiest birthday filled with joy and magic!",
+                emoji: "🥳",
+                likes: 8,
+                liked: false,
+                color: "from-amber-400 to-pink-500"
+            });
+            renderWishWall();
+            renderStudioWishesList();
+            updateShareURLPreview();
+        }
+
+        function removeStudioWishItem(idx) {
+            if (wishesData.length <= 1) return;
+            wishesData.splice(idx, 1);
+            renderWishWall();
+            renderStudioWishesList();
+            updateShareURLPreview();
+        }
+
+        function selectStudioTheme(themeName, applyImmediately = true) {
+            appState.theme = themeName;
+            document.querySelectorAll('.studio-theme-btn').forEach(btn => {
+                if (btn.dataset.themeOpt === themeName) {
+                    btn.classList.add('bg-pink-500/15', 'border-pink-500');
+                    btn.classList.remove('glass-panel');
+                } else {
+                    btn.classList.remove('bg-pink-500/15', 'border-pink-500');
+                    btn.classList.add('glass-panel');
+                }
+            });
+            if (applyImmediately) setTheme(themeName, true);
+            updateShareURLPreview();
+        }
+
+        // --- QUICK SINGLE POLAROID MEMORY EDITOR MODAL ---
+        function openMemoryEditorModal(index) {
+            const modal = document.getElementById('memory-editor-modal');
+            const heading = document.getElementById('mem-modal-heading');
+            const deleteBtn = document.getElementById('mem-delete-btn');
+            document.getElementById('mem-edit-index').value = index;
+
+            // Render preset photo strip
+            const strip = document.getElementById('preset-photo-strip');
+            strip.innerHTML = presetMemoryPhotos.map(p => `
+                <button type="button" onclick="pickPresetPhoto('${p.url}')" title="${p.label}" class="overflow-hidden rounded-lg aspect-square border-2 border-transparent hover:border-pink-500 transition">
+                    <img src="${p.url}" alt="${p.label}" class="w-full h-full object-cover">
+                </button>
+            `).join('');
+
+            if (index >= 0 && memoriesData[index]) {
+                const mem = memoriesData[index];
+                heading.textContent = "Customize Golden Memory";
+                document.getElementById('mem-edit-image').value = mem.image;
+                document.getElementById('mem-edit-title').value = mem.title;
+                document.getElementById('mem-edit-date').value = mem.date;
+                document.getElementById('mem-edit-location').value = mem.location || "";
+                document.getElementById('mem-edit-story').value = mem.story || "";
+                deleteBtn.classList.toggle('hidden', memoriesData.length <= 1);
+            } else {
+                heading.textContent = "Add New Golden Memory";
+                const defaultPreset = presetMemoryPhotos[memoriesData.length % presetMemoryPhotos.length];
+                document.getElementById('mem-edit-image').value = defaultPreset.url;
+                document.getElementById('mem-edit-title').value = "";
+                document.getElementById('mem-edit-date').value = "December 2026";
+                document.getElementById('mem-edit-location').value = "Birthday Bash";
+                document.getElementById('mem-edit-story').value = "";
+                deleteBtn.classList.add('hidden');
+            }
+
+            updateMemoryModalPreview();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMemoryEditorModal() {
+            const modal = document.getElementById('memory-editor-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function pickPresetPhoto(url) {
+            document.getElementById('mem-edit-image').value = url;
+            updateMemoryModalPreview();
+        }
+
+        function updateMemoryModalPreview() {
+            const url = document.getElementById('mem-edit-image').value.trim();
+            const preview = document.getElementById('mem-edit-preview');
+            preview.src = url || presetMemoryPhotos[0].url;
+            preview.onerror = () => { preview.src = "https://placehold.co/600x340/fde68a/78350f?text=Memory+Photo+Preview"; };
+        }
+
+        function saveSingleMemoryEdit(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('mem-edit-index').value, 10);
+            const title = document.getElementById('mem-edit-title').value.trim() || "Golden Moment";
+            const date = document.getElementById('mem-edit-date').value.trim() || "Special Day";
+            const location = document.getElementById('mem-edit-location').value.trim() || "Celebration";
+            const image = document.getElementById('mem-edit-image').value.trim() || presetMemoryPhotos[0].url;
+            const story = document.getElementById('mem-edit-story').value.trim() || "A favorite moment captured forever.";
+            const rotations = ["-2.5deg", "2deg", "-1.5deg", "2.8deg"];
+
+            const entry = {
+                title,
+                date,
+                location,
+                image,
+                story,
+                rotation: idx >= 0 && memoriesData[idx] ? memoriesData[idx].rotation : rotations[memoriesData.length % rotations.length],
+                fallback: `https://placehold.co/600x450/fde68a/78350f?text=${encodeURIComponent(title)}`
+            };
+
+            if (idx >= 0 && memoriesData[idx]) {
+                memoriesData[idx] = entry;
+                showToast("📸", "Polaroid memory & share link updated!");
+            } else {
+                memoriesData.push(entry);
+                showToast("✨", "New memory added to scrapbook & share link!");
+            }
+
+            renderPolaroids();
+            closeMemoryEditorModal();
+        }
+
+        function deleteSingleMemory() {
+            const idx = parseInt(document.getElementById('mem-edit-index').value, 10);
+            if (idx >= 0 && memoriesData.length > 1) {
+                memoriesData.splice(idx, 1);
+                renderPolaroids();
+                closeMemoryEditorModal();
+                showToast("🗑️", "Memory removed & share link updated!");
+            }
+        }
+
+        function setCountdownPreset(mode, btnEl) {
             appState.countdownMode = mode;
             const dtInput = document.getElementById('share-datetime-input');
             document.querySelectorAll('.preset-btn').forEach(btn => {
                 btn.classList.remove('bg-pink-500/15', 'border-pink-500', 'text-pink-600', 'dark:text-pink-300');
                 btn.classList.add('glass-panel');
             });
-            event.target.classList.remove('glass-panel');
-            event.target.classList.add('bg-pink-500/15', 'border-pink-500', 'text-pink-600', 'dark:text-pink-300');
+            if (btnEl) {
+                btnEl.classList.remove('glass-panel');
+                btnEl.classList.add('bg-pink-500/15', 'border-pink-500', 'text-pink-600', 'dark:text-pink-300');
+            }
 
             if (mode === 'custom') {
                 dtInput.classList.remove('hidden');
@@ -1248,7 +1735,29 @@
             url.searchParams.set('name', nameVal);
             url.searchParams.set('age', ageVal);
             url.searchParams.set('gift', giftVal);
+            url.searchParams.set('theme', appState.theme);
             if (msgVal) url.searchParams.set('msg', msgVal);
+
+            // Encode all Golden Memory Scrapbook Polaroids (image, title, date, location, story)
+            const compactMemories = memoriesData.map(m => ({
+                t: m.title,
+                d: m.date,
+                l: m.location,
+                i: m.image,
+                s: m.story
+            }));
+            const encodedMemories = encodePayload(compactMemories);
+            if (encodedMemories) url.searchParams.set('m', encodedMemories);
+
+            // Encode featured Guestbook Wishes
+            const compactWishes = wishesData.slice(0, 6).map(w => ({
+                a: w.author,
+                r: w.relation,
+                m: w.message,
+                e: w.emoji
+            }));
+            const encodedWishes = encodePayload(compactWishes);
+            if (encodedWishes) url.searchParams.set('w', encodedWishes);
 
             if (appState.countdownMode === 'now') {
                 url.searchParams.set('mode', 'now');
@@ -1261,6 +1770,10 @@
 
         function updateShareURLPreview() {
             const output = document.getElementById('generated-share-url');
+            const summary = document.getElementById('link-summary-badge');
+            if (summary) {
+                summary.textContent = `${memoriesData.length} Memories • ${wishesData.length} Wishes • ${appState.theme.toUpperCase()}`;
+            }
             if (output) output.value = buildShareableURL();
         }
 
@@ -1400,22 +1913,6 @@
             modal.classList.remove('flex');
         }
 
-        function setTheme(themeName) {
-            document.body.setAttribute('data-theme', themeName);
-            ['gold', 'neon', 'pastel'].forEach(t => {
-                const btn = document.getElementById(`theme-btn-${t}`);
-                if (t === themeName) {
-                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-pink-500', 'opacity-100');
-                    btn.classList.remove('opacity-75');
-                } else {
-                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-pink-500', 'opacity-100');
-                    btn.classList.add('opacity-75');
-                }
-            });
-            const names = { gold: 'Sunset Gold', neon: 'Midnight Neon', pastel: 'Pastel Dream' };
-            showToast("🎨", `Switched to ${names[themeName]} theme`);
-        }
-
         function launchMegaConfetti() {
             const colors = ['#f59e0b', '#ec4899', '#8b5cf6', '#38bdf8', '#fde047'];
             confetti({ particleCount: 95, spread: 85, origin: { y: 0.6 }, colors });
@@ -1454,23 +1951,48 @@
                     { time: "5:3:0", note: "F4", dur: "2n" }
                 ];
 
-                if (melodyLoop) melodyLoop.dispose();
-                melodyLoop = new Tone.Part((time, val) => {
-                    synth.triggerAttackRelease(val.note, val.dur, time);
+                if (melodyLoop) {
+                    melodyLoop.stop();
+                    melodyLoop.dispose();
+                }
+
+                melodyLoop = new Tone.Part((time, value) => {
+                    synth.triggerAttackRelease(value.note, value.dur, time);
                 }, notes);
+
                 melodyLoop.loop = true;
                 melodyLoop.loopEnd = "6:2:0";
-
-                Tone.Transport.bpm.value = 114;
+                Tone.Transport.bpm.value = 108;
                 melodyLoop.start(0);
                 Tone.Transport.start();
 
                 isPlayingMusic = true;
-                icon.setAttribute('data-lucide', 'volume-2');
-                label.textContent = 'Playing Song';
+                if (icon) icon.setAttribute('data-lucide', 'volume-2');
+                if (label) label.textContent = 'Pause Song';
                 lucide.createIcons();
-            } catch (err) {
-                console.warn("Audio start blocked:", err);
+            } catch (e) {
+                console.warn("Audio autoplay waiting for user gesture:", e);
+            }
+        }
+
+        function setTheme(themeName, silent = false) {
+            appState.theme = themeName;
+            document.body.setAttribute('data-theme', themeName);
+            ['gold', 'neon', 'pastel'].forEach(t => {
+                const btn = document.getElementById(`theme-btn-${t}`);
+                if (!btn) return;
+                if (t === themeName) {
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-pink-500', 'opacity-100');
+                    btn.classList.remove('opacity-75');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-pink-500', 'opacity-100');
+                    btn.classList.add('opacity-75');
+                }
+            });
+            updateShareURLPreview();
+            if (!silent) {
+                const names = { gold: 'Sunset Gold', neon: 'Midnight Neon', pastel: 'Pastel Dream' };
+                showToast("🎨", `Switched to ${names[themeName]} theme`);
             }
         }
 
