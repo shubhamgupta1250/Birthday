@@ -695,17 +695,17 @@
                 </span>
                 <div>
                     <h3 class="font-serif-display text-xl sm:text-2xl font-bold">Create Shareable Birthday Link</h3>
-                    <p class="text-xs" style="color: var(--text-secondary);">Everything below is encoded into your link: Countdown → Blow Candles → Song & Pop-up → Custom Memories & Wishes!</p>
+                    <p class="text-xs" style="color: var(--text-secondary);">Customize recipient details, Golden Memory photos/titles/dates, wishes & theme — all saved inside your link!</p>
                 </div>
             </div>
 
             <!-- Studio Section Tabs -->
             <div class="flex flex-wrap gap-2 mb-5 border-b pb-3" style="border-color: var(--glass-border);">
                 <button type="button" id="tab-btn-basics" onclick="switchStudioTab('basics')" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold btn-gradient shadow-sm">
-                    1. Basics & Timer
+                    1. Basics, Timer & Memories
                 </button>
                 <button type="button" id="tab-btn-memories" onclick="switchStudioTab('memories')" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold glass-panel">
-                    2. Golden Memories (<span id="studio-mem-count">4</span>)
+                    2. Edit All Memories (<span id="studio-mem-count">4</span>)
                 </button>
                 <button type="button" id="tab-btn-wishes" onclick="switchStudioTab('wishes')" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold glass-panel">
                     3. Wishes & Theme
@@ -713,47 +713,64 @@
             </div>
 
             <form onsubmit="applyAndGenerateShareLink(event)" class="space-y-4">
-                <!-- TAB 1: BASICS, TIMER & GIFT -->
+                <!-- TAB 1: BASICS, TIMER, GIFT & DIRECT GOLDEN MEMORY CUSTOMIZER -->
                 <div id="studio-panel-basics" class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Birthday Person's Name</label>
-                            <input type="text" id="share-name-input" value="Shubham" required placeholder="e.g., Shubham" class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                            <input type="text" id="share-name-input" value="Shubham" required placeholder="e.g., Shubham" class="w-full px-4 py-2.5 rounded-xl border bg-white/90 dark:bg-slate-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Age / Chapter</label>
-                            <input type="number" id="share-age-input" value="25" min="1" max="120" required class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                            <input type="number" id="share-age-input" value="25" min="1" max="120" required class="w-full px-4 py-2.5 rounded-xl border bg-white/90 dark:bg-slate-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Countdown Mode</label>
                         <div class="grid grid-cols-3 gap-2 mb-2">
-                            <button type="button" data-preset="5sec" onclick="setCountdownPreset('5sec', this)" class="preset-btn px-2.5 py-2 rounded-xl border text-xs font-semibold bg-pink-500/15 border-pink-500 text-pink-600 dark:text-pink-300">5s Demo</button>
+                            <button type="button" data-preset="5sec" onclick="setCountdownPreset('5sec', this)" class="preset-btn px-2.5 py-2 rounded-xl border text-xs font-bold bg-pink-600 text-white border-pink-600 shadow-sm">5s Demo</button>
                             <button type="button" data-preset="now" onclick="setCountdownPreset('now', this)" class="preset-btn px-2.5 py-2 rounded-xl border text-xs font-semibold glass-panel">0s (Candles Now)</button>
                             <button type="button" data-preset="custom" onclick="setCountdownPreset('custom', this)" class="preset-btn px-2.5 py-2 rounded-xl border text-xs font-semibold glass-panel">Custom Date/Time</button>
                         </div>
-                        <input type="datetime-local" id="share-datetime-input" class="hidden w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                        <input type="datetime-local" id="share-datetime-input" class="hidden w-full px-4 py-2.5 rounded-xl border bg-white/90 dark:bg-slate-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
                     </div>
 
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Gift Voucher Title</label>
-                        <input type="text" id="share-gift-input" value="Candlelight Dinner & Rooftop Cocktails" class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
+                        <input type="text" id="share-gift-input" value="Candlelight Dinner & Rooftop Cocktails" class="w-full px-4 py-2.5 rounded-xl border bg-white/90 dark:bg-slate-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
                     </div>
 
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Personal Pop-up & Hero Message</label>
-                        <textarea id="share-msg-input" rows="2" class="w-full px-4 py-2.5 rounded-xl border bg-white/75 dark:bg-black/20 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400 resize-none" style="border-color: var(--glass-border);">Wishing you a year overflowing with golden moments, spontaneous adventures, and endless laughter!</textarea>
+                        <textarea id="share-msg-input" rows="2" class="w-full px-4 py-2.5 rounded-xl border bg-white/90 dark:bg-slate-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400 resize-none" style="border-color: var(--glass-border);">Wishing you a year overflowing with golden moments, spontaneous adventures, and endless laughter!</textarea>
+                    </div>
+
+                    <!-- Inline Golden Memories Section right inside Link Creation -->
+                    <div class="pt-2 border-t space-y-2.5" style="border-color: var(--glass-border);">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-pink-500">Golden Memory Scrapbook (Included in Link)</label>
+                                <p class="text-[11px]" style="color: var(--text-secondary);">Customize Polaroid image URL, title & date directly below:</p>
+                            </div>
+                            <button type="button" onclick="addStudioMemoryCard()" class="btn-gradient px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 shrink-0 shadow-sm">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Add Memory</span>
+                            </button>
+                        </div>
+                        <div id="inline-memories-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+                            <!-- Inline memory editors injected via JS -->
+                        </div>
                     </div>
                 </div>
 
-                <!-- TAB 2: GOLDEN MEMORIES SCRAPBOOK EDITOR -->
+                <!-- TAB 2: GOLDEN MEMORIES FULL EDITOR -->
                 <div id="studio-panel-memories" class="hidden space-y-3">
                     <div class="flex items-center justify-between">
-                        <p class="text-xs" style="color: var(--text-secondary);">Customize every Polaroid photo, title, date, and story included in the shared link.</p>
+                        <p class="text-xs" style="color: var(--text-secondary);">Customize every Polaroid photo, title, date, location & story encoded in your link:</p>
                         <button type="button" onclick="addStudioMemoryCard()" class="btn-gradient px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 shrink-0">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                            <span>Add Photo</span>
+                            <span>Add Memory</span>
                         </button>
                     </div>
                     <div id="studio-memories-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
@@ -761,20 +778,20 @@
                     </div>
                 </div>
 
-                <!-- TAB 3: GUESTBOOK WISHES & THEME -->
+                <!-- TAB 3: WISHES & THEME -->
                 <div id="studio-panel-wishes" class="hidden space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Default Theme for Recipient</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Default Celebration Theme for Recipient</label>
                         <div class="grid grid-cols-3 gap-2">
-                            <button type="button" data-theme-opt="gold" onclick="selectStudioTheme('gold')" class="studio-theme-btn px-3 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 bg-amber-500/15 border-amber-500">
+                            <button type="button" data-theme-opt="gold" onclick="selectStudioTheme('gold')" class="studio-theme-btn px-3 py-2 rounded-xl border-2 border-pink-500 bg-pink-500/15 text-xs font-bold flex items-center justify-center gap-1.5">
                                 <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-amber-400 to-pink-400"></span>
                                 <span>Sunset Gold</span>
                             </button>
-                            <button type="button" data-theme-opt="neon" onclick="selectStudioTheme('neon')" class="studio-theme-btn px-3 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 glass-panel">
+                            <button type="button" data-theme-opt="neon" onclick="selectStudioTheme('neon')" class="studio-theme-btn px-3 py-2 rounded-xl border glass-panel text-xs font-semibold flex items-center justify-center gap-1.5">
                                 <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-indigo-900 to-cyan-400"></span>
                                 <span>Midnight Neon</span>
                             </button>
-                            <button type="button" data-theme-opt="pastel" onclick="selectStudioTheme('pastel')" class="studio-theme-btn px-3 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 glass-panel">
+                            <button type="button" data-theme-opt="pastel" onclick="selectStudioTheme('pastel')" class="studio-theme-btn px-3 py-2 rounded-xl border glass-panel text-xs font-semibold flex items-center justify-center gap-1.5">
                                 <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-sky-300 to-pink-300"></span>
                                 <span>Pastel Dream</span>
                             </button>
@@ -783,13 +800,11 @@
 
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
-                            <label class="block text-xs font-semibold uppercase tracking-wider">Featured Guestbook Wishes in Link</label>
-                            <button type="button" onclick="addStudioWishItem()" class="text-xs font-bold text-pink-500 hover:underline flex items-center gap-1">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Wish
-                            </button>
+                            <label class="block text-xs font-semibold uppercase tracking-wider">Pre-loaded Wish Wall Notes</label>
+                            <button type="button" onclick="addStudioWishItem()" class="glass-panel px-2.5 py-1 rounded-lg text-xs font-bold text-pink-500 hover:scale-105 transition">+ Add Wish</button>
                         </div>
-                        <div id="studio-wishes-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
-                            <!-- Editable initial wishes injected via JS -->
+                        <div id="studio-wishes-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                            <!-- Wish items injected via JS -->
                         </div>
                     </div>
                 </div>
@@ -838,19 +853,25 @@
                 <!-- Live Thumbnail Preview -->
                 <div class="overflow-hidden rounded-2xl aspect-[16/9] bg-slate-200 border relative" style="border-color: var(--glass-border);">
                     <img id="mem-edit-preview" src="" alt="Preview" class="w-full h-full object-cover">
+                    <label for="mem-edit-file" class="cursor-pointer absolute bottom-2.5 right-2.5 bg-white/95 hover:bg-pink-500 hover:text-white text-slate-900 text-xs font-bold px-3.5 py-2 rounded-full shadow-lg flex items-center gap-1.5 transition">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span>Upload JPG / Photo</span>
+                    </label>
+                </div>
+
+                <!-- Upload JPG from Device -->
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Upload Photo from Device (JPG / PNG / WebP)</label>
+                    <input type="file" id="mem-edit-file" accept="image/jpeg,image/png,image/webp,image/*" onchange="handleSingleMemoryFileUpload(event)" class="w-full text-xs file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-pink-500 file:text-white hover:file:bg-pink-600 cursor-pointer rounded-xl border bg-white/75 dark:bg-black/20 p-1" style="border-color: var(--glass-border);">
+                    <input type="hidden" id="mem-edit-image">
                 </div>
 
                 <!-- Quick Preset Photo Picker -->
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Quick Celebration Photo Presets</label>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Or Pick a Celebration Preset</label>
                     <div id="preset-photo-strip" class="grid grid-cols-5 gap-1.5">
                         <!-- Preset thumbnails injected via JS -->
                     </div>
-                </div>
-
-                <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Custom Image URL</label>
-                    <input type="url" id="mem-edit-image" required placeholder="https://..." oninput="updateMemoryModalPreview()" class="w-full px-3.5 py-2 rounded-xl border bg-white/75 dark:bg-black/20 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400" style="border-color: var(--glass-border);">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2.5">
@@ -1051,6 +1072,12 @@
         let countdownInterval = null;
         let micStream = null;
         let micAnimationId = null;
+        let candlesLit = [true, true, true, true, true];
+        let celebrationUnlocked = false;
+        let selectedBadgeEmoji = "🥂";
+        let isPlayingMusic = false;
+        let synth = null;
+        let melodyLoop = null;
 
         // Unicode-safe Base64 encoding/decoding for rich shareable links
         function encodePayload(obj) {
@@ -1067,12 +1094,16 @@
 
         function decodePayload(str) {
             try {
-                let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
-                while (b64.length % 4) b64 += '=';
-                const binString = atob(b64);
+                if (!str) return null;
+                let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+                while (base64.length % 4) base64 += '=';
+                const binString = atob(base64);
                 const bytes = new Uint8Array(binString.length);
-                for (let i = 0; i < binString.length; i++) bytes[i] = binString.charCodeAt(i);
-                return JSON.parse(new TextDecoder().decode(bytes));
+                for (let i = 0; i < binString.length; i++) {
+                    bytes[i] = binString.charCodeAt(i);
+                }
+                const json = new TextDecoder().decode(bytes);
+                return JSON.parse(json);
             } catch (e) {
                 return null;
             }
@@ -1080,138 +1111,134 @@
 
         function parseURLParams() {
             const params = new URLSearchParams(window.location.search);
-            if (params.has('name') && params.get('name').trim()) {
-                appState.name = params.get('name').trim();
-            }
-            if (params.has('age') && !isNaN(parseInt(params.get('age'), 10))) {
-                appState.age = parseInt(params.get('age'), 10);
-            }
-            if (params.has('gift') && params.get('gift').trim()) {
-                appState.gift = params.get('gift').trim();
-            }
-            if (params.has('msg') && params.get('msg').trim()) {
-                appState.message = params.get('msg').trim();
-            }
-            if (params.has('theme') && ['gold', 'neon', 'pastel'].includes(params.get('theme'))) {
-                appState.theme = params.get('theme');
-                setTheme(appState.theme, true);
-            }
-
-            // Decode custom Golden Memories from shareable URL
-            if (params.has('m')) {
-                const decodedMemories = decodePayload(params.get('m'));
-                if (Array.isArray(decodedMemories) && decodedMemories.length > 0) {
-                    const rotations = ["-2.5deg", "2deg", "-1.5deg", "2.8deg"];
-                    memoriesData = decodedMemories.map((item, idx) => ({
-                        title: item.t || `Memory #${idx + 1}`,
-                        date: item.d || "Special Day",
-                        location: item.l || "Celebration",
-                        image: item.i || presetMemoryPhotos[idx % presetMemoryPhotos.length].url,
-                        story: item.s || "A cherished moment celebrated together.",
-                        rotation: rotations[idx % rotations.length],
-                        fallback: `https://placehold.co/600x450/fde68a/78350f?text=${encodeURIComponent(item.t || 'Memory')}`
-                    }));
+            if (params.get('name')) appState.name = params.get('name');
+            if (params.get('age')) appState.age = parseInt(params.get('age'), 10) || 25;
+            if (params.get('gift')) appState.gift = params.get('gift');
+            if (params.get('msg')) appState.message = params.get('msg');
+            if (params.get('theme')) {
+                const t = params.get('theme');
+                if (['gold', 'neon', 'pastel'].includes(t)) {
+                    appState.theme = t;
+                    setTheme(t, true);
                 }
             }
 
-            // Decode custom Wishes from shareable URL
-            if (params.has('w')) {
-                const decodedWishes = decodePayload(params.get('w'));
-                if (Array.isArray(decodedWishes) && decodedWishes.length > 0) {
-                    const colors = [
-                        "from-amber-400 to-pink-500",
-                        "from-blue-400 to-indigo-500",
-                        "from-purple-400 to-pink-500",
-                        "from-rose-400 to-amber-500"
-                    ];
-                    wishesData = decodedWishes.map((w, idx) => ({
-                        id: idx + 1,
-                        author: w.a || "Friend",
-                        relation: w.r || "With Love",
-                        message: w.m || "Happy Birthday!",
-                        emoji: w.e || "🥂",
-                        likes: 10 + idx * 3,
-                        liked: false,
-                        color: colors[idx % colors.length]
-                    }));
-                }
+            const decodedMems = decodePayload(params.get('m'));
+            if (Array.isArray(decodedMems) && decodedMems.length > 0) {
+                const rotations = ["-2.5deg", "2deg", "-1.5deg", "2.8deg", "-2deg", "1.8deg"];
+                memoriesData = decodedMems.map((m, idx) => ({
+                    title: m.t || `Memory #${idx + 1}`,
+                    date: m.d || "Special Day",
+                    location: m.l || "Celebration",
+                    image: m.i || presetMemoryPhotos[idx % presetMemoryPhotos.length].url,
+                    fallback: presetMemoryPhotos[idx % presetMemoryPhotos.length].url,
+                    story: m.s || "An unforgettable birthday moment.",
+                    rotation: rotations[idx % rotations.length]
+                }));
             }
 
-            if (params.has('mode') && params.get('mode') === 'now') {
+            const decodedWishes = decodePayload(params.get('w'));
+            if (Array.isArray(decodedWishes) && decodedWishes.length > 0) {
+                const colors = [
+                    "from-amber-400 to-pink-500",
+                    "from-blue-400 to-indigo-500",
+                    "from-purple-400 to-pink-500",
+                    "from-rose-400 to-amber-500"
+                ];
+                wishesData = decodedWishes.map((w, idx) => ({
+                    id: Date.now() + idx,
+                    author: w.a || "Friend",
+                    relation: w.r || "With Love",
+                    message: w.m || "Happy Birthday!",
+                    emoji: w.e || "🎂",
+                    likes: 10 + idx * 3,
+                    liked: false,
+                    color: colors[idx % colors.length]
+                }));
+            }
+
+            const mode = params.get('mode');
+            const dateStr = params.get('date');
+            if (mode === 'now') {
                 appState.countdownMode = 'now';
                 appState.targetTimestamp = Date.now();
-            } else if (params.has('date')) {
-                const parsedDate = Date.parse(params.get('date'));
-                if (!isNaN(parsedDate)) {
-                    appState.countdownMode = 'custom';
-                    appState.targetTimestamp = parsedDate;
-                } else {
-                    appState.countdownMode = '5sec';
-                    appState.targetTimestamp = Date.now() + 5000;
-                }
+            } else if (dateStr) {
+                appState.countdownMode = 'custom';
+                const parsed = new Date(dateStr).getTime();
+                appState.targetTimestamp = isNaN(parsed) ? Date.now() + 5000 : parsed;
             } else {
                 appState.countdownMode = '5sec';
                 appState.targetTimestamp = Date.now() + 5000;
             }
+
+            const nameInp = document.getElementById('share-name-input');
+            const ageInp = document.getElementById('share-age-input');
+            const giftInp = document.getElementById('share-gift-input');
+            const msgInp = document.getElementById('share-msg-input');
+            if (nameInp) nameInp.value = appState.name;
+            if (ageInp) ageInp.value = appState.age;
+            if (giftInp) giftInp.value = appState.gift;
+            if (msgInp) msgInp.value = appState.message;
         }
 
         function syncPersonalizationToDOM() {
             document.title = `Happy Birthday, ${appState.name}! 🎂`;
+            document.querySelectorAll('.target-name-inline').forEach(el => el.textContent = appState.name);
+            document.querySelectorAll('.envelope-recipient-name').forEach(el => el.textContent = appState.name);
 
-            document.querySelectorAll('.target-name-inline').forEach(el => {
-                el.textContent = appState.name;
-            });
-            document.querySelectorAll('.envelope-recipient-name').forEach(el => {
-                el.textContent = appState.name;
-            });
+            const heroName = document.getElementById('hero-name-display');
+            if (heroName) heroName.textContent = `${appState.name}!`;
 
-            document.getElementById('hero-name-display').textContent = `${appState.name}!`;
-            document.getElementById('popup-name-display').textContent = `${appState.name}!`;
-            document.getElementById('hero-milestone-badge').textContent = `Chapter ${appState.age} ✨`;
-            document.getElementById('popup-chapter-badge').textContent = `Chapter ${appState.age} ✨`;
-            document.getElementById('hero-subtitle-display').textContent = appState.message;
-            document.getElementById('popup-custom-msg').textContent = appState.message;
-            document.getElementById('voucher-title-display').textContent = appState.gift;
+            const popupName = document.getElementById('popup-name-display');
+            if (popupName) popupName.textContent = `${appState.name}!`;
 
-            document.getElementById('stat-years').textContent = appState.age;
-            document.getElementById('stat-days').textContent = (appState.age * 365 + Math.floor(appState.age / 4)).toLocaleString();
+            const badge = document.getElementById('hero-milestone-badge');
+            if (badge) badge.textContent = `Chapter ${appState.age} ✨`;
 
-            // Sync Share Modal Inputs
-            document.getElementById('share-name-input').value = appState.name;
-            document.getElementById('share-age-input').value = appState.age;
-            document.getElementById('share-gift-input').value = appState.gift;
-            document.getElementById('share-msg-input').value = appState.message;
-            updateShareURLPreview();
+            const popupBadge = document.getElementById('popup-chapter-badge');
+            if (popupBadge) popupBadge.textContent = `Chapter ${appState.age} ✨`;
+
+            const statYears = document.getElementById('stat-years');
+            if (statYears) statYears.textContent = appState.age;
+
+            const statDays = document.getElementById('stat-days');
+            if (statDays) statDays.textContent = Math.round(appState.age * 365.25).toLocaleString();
+
+            const heroSub = document.getElementById('hero-subtitle-display');
+            if (heroSub) heroSub.textContent = appState.message;
+
+            const popupMsg = document.getElementById('popup-custom-msg');
+            if (popupMsg) popupMsg.textContent = appState.message;
+
+            const voucherTitle = document.getElementById('voucher-title-display');
+            if (voucherTitle) voucherTitle.textContent = appState.gift;
         }
 
-        // --- SEQUENTIAL FLOW CONTROLLER ---
-        // Stage 1: Countdown -> Stage 2: Blow Candles -> Stage 3: Song + Pop-up + Full Site
         function startCountdownFlow() {
             if (countdownInterval) clearInterval(countdownInterval);
 
-            const remaining = appState.targetTimestamp - Date.now();
-            if (remaining <= 0 || appState.countdownMode === 'now') {
+            const cdStage = document.getElementById('countdown-stage');
+            const cakeStage = document.getElementById('cake-stage');
+            const celebContent = document.getElementById('celebration-content');
+
+            if (appState.targetTimestamp <= Date.now()) {
                 advanceToCandleStage();
                 return;
             }
 
-            // Show Stage 1 (Countdown)
-            document.getElementById('countdown-stage').classList.remove('hidden');
-            document.getElementById('cake-stage').classList.add('hidden');
-            document.getElementById('celebration-content').classList.add('hidden');
+            cdStage.classList.remove('hidden');
+            cdStage.classList.add('flex');
+            cakeStage.classList.add('hidden');
+            cakeStage.classList.remove('flex');
+            celebContent.classList.add('hidden');
 
-            function updateTick() {
+            function updateTimer() {
                 const diff = appState.targetTimestamp - Date.now();
                 if (diff <= 0) {
                     clearInterval(countdownInterval);
-                    document.getElementById('cd-days').textContent = '00';
-                    document.getElementById('cd-hours').textContent = '00';
-                    document.getElementById('cd-minutes').textContent = '00';
-                    document.getElementById('cd-seconds').textContent = '00';
                     advanceToCandleStage();
                     return;
                 }
-
                 const days = Math.floor(diff / (1000 * 60 * 60 * 24));
                 const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
                 const minutes = Math.floor((diff / 1000 / 60) % 60);
@@ -1223,38 +1250,34 @@
                 document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
             }
 
-            updateTick();
-            countdownInterval = setInterval(updateTick, 250);
+            updateTimer();
+            countdownInterval = setInterval(updateTimer, 250);
         }
 
         function advanceToCandleStage() {
             if (countdownInterval) clearInterval(countdownInterval);
-            document.getElementById('countdown-stage').classList.add('hidden');
+            relightCandles();
+            const cdStage = document.getElementById('countdown-stage');
             const cakeStage = document.getElementById('cake-stage');
+            const celebContent = document.getElementById('celebration-content');
+
+            cdStage.classList.add('hidden');
+            cdStage.classList.remove('flex');
+            celebContent.classList.add('hidden');
+
             cakeStage.classList.remove('hidden');
             cakeStage.classList.add('flex');
-            relightCandles();
-            showToast("🕯️", `Time to make a wish & blow out the candles, ${appState.name}!`);
+            lucide.createIcons();
         }
 
         function replayCandleRitual() {
-            document.getElementById('celebration-content').classList.add('hidden');
             advanceToCandleStage();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // --- INTERACTIVE CANDLE BLOWING + MIC DETECTION ---
-        let selectedBadgeEmoji = "🥂";
-        let candlesLit = [true, true, true, true, true];
-        let isPlayingMusic = false;
-        let melodyLoop = null;
-        let synth = null;
-        let celebrationUnlocked = false;
-
         function blowSingleCandle(index) {
             if (!candlesLit[index]) return;
             candlesLit[index] = false;
-
             const flame = document.getElementById(`flame-${index}`);
             const smoke = document.getElementById(`smoke-${index}`);
             if (flame) flame.classList.add('extinguished');
@@ -1263,16 +1286,53 @@
                 void smoke.offsetWidth;
                 smoke.classList.add('active');
             }
-
-            playPopSound(420 + index * 55);
+            playPopSound(480 + index * 55);
             checkAllCandlesBlown();
         }
 
         function blowAllCandles() {
-            candlesLit.forEach((isLit, idx) => {
-                if (isLit) {
-                    setTimeout(() => blowSingleCandle(idx), idx * 90);
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => blowSingleCandle(i), i * 90);
+            }
+        }
+
+        // Compress uploaded JPG/PNG image into a URL-safe compact JPEG data URI so it fits inside shareable links
+        function compressUploadedImage(file, maxDim = 260, quality = 0.62) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith('image/')) {
+                    reject(new Error('Invalid image file'));
+                    return;
                 }
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > h) {
+                            if (w > maxDim) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            }
+                        } else {
+                            if (h > maxDim) {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+                        resolve(compressedDataUrl);
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
             });
         }
 
@@ -1462,6 +1522,7 @@
             ['basics', 'memories', 'wishes'].forEach(t => {
                 const panel = document.getElementById(`studio-panel-${t}`);
                 const btn = document.getElementById(`tab-btn-${t}`);
+                if (!panel || !btn) return;
                 if (t === tabName) {
                     panel.classList.remove('hidden');
                     btn.classList.add('btn-gradient', 'shadow-sm');
@@ -1476,16 +1537,32 @@
 
         function renderStudioMemoriesList() {
             const container = document.getElementById('studio-memories-list');
+            const inlineContainer = document.getElementById('inline-memories-list');
             const countBadge = document.getElementById('studio-mem-count');
             if (countBadge) countBadge.textContent = memoriesData.length;
-            if (!container) return;
 
-            container.innerHTML = memoriesData.map((mem, idx) => `
-                <div class="p-3 rounded-2xl border bg-white/50 dark:bg-black/15 space-y-2" style="border-color: var(--glass-border);">
+            const cardsHTML = memoriesData.map((mem, idx) => `
+                <div class="p-3 rounded-2xl border bg-white/75 dark:bg-slate-900/50 space-y-2" style="border-color: var(--glass-border);">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
-                            <img src="${mem.image}" onerror="this.src='${mem.fallback}'" class="w-11 h-11 rounded-xl object-cover border" style="border-color: var(--glass-border);">
-                            <span class="text-xs font-bold text-pink-500">Polaroid #${idx + 1}</span>
+                            <img src="${mem.image}" onerror="this.src='${mem.fallback}'" class="w-12 h-12 rounded-xl object-cover border shrink-0" style="border-color: var(--glass-border);">
+                            <div>
+                                <span class="text-xs font-bold text-pink-500 block">Golden Memory #${idx + 1}</span>
+                                <div class="flex items-center gap-1.5 mt-1">
+                                    <label class="cursor-pointer bg-pink-500 hover:bg-pink-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm transition">
+                                        <i data-lucide="upload" class="w-3 h-3"></i>
+                                        <span>Upload JPG</span>
+                                        <input type="file" accept="image/jpeg,image/png,image/webp,image/*" onchange="handleStudioMemoryFileUpload(event, ${idx})" class="hidden">
+                                    </label>
+                                    <div class="flex items-center gap-1">
+                                        ${presetMemoryPhotos.map(p => `
+                                            <button type="button" onclick="updateStudioMemoryField(${idx}, 'image', '${p.url}', true)" title="Use ${p.label}" class="w-4 h-4 rounded overflow-hidden border border-pink-400/50 hover:scale-125 transition">
+                                                <img src="${p.url}" class="w-full h-full object-cover">
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         ${memoriesData.length > 1 ? `
                         <button type="button" onclick="removeStudioMemoryCard(${idx})" class="text-xs text-rose-500 hover:underline font-semibold">
@@ -1493,43 +1570,59 @@
                         </button>` : ''}
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="text" value="${mem.title.replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'title', this.value)" placeholder="Memory Title" class="px-3 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
-                        <input type="text" value="${mem.date.replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'date', this.value)" placeholder="Date (e.g. Dec 2026)" class="px-3 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
+                        <input type="text" value="${mem.title.replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'title', this.value)" placeholder="Memory Title (e.g. Goa Trip)" class="px-3 py-1.5 rounded-lg border bg-white/95 dark:bg-black/30 text-xs font-medium" style="border-color: var(--glass-border);">
+                        <input type="text" value="${mem.date.replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'date', this.value)" placeholder="Date (e.g. Dec 2026)" class="px-3 py-1.5 rounded-lg border bg-white/95 dark:bg-black/30 text-xs font-medium" style="border-color: var(--glass-border);">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="url" value="${mem.image.replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'image', this.value)" placeholder="Image URL (https://...)" class="px-3 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
-                        <input type="text" value="${(mem.location || '').replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'location', this.value)" placeholder="Location / Tag" class="px-3 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
+                        <input type="text" value="${(mem.location || '').replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'location', this.value)" placeholder="Location / Tag" class="px-3 py-1.5 rounded-lg border bg-white/95 dark:bg-black/30 text-xs" style="border-color: var(--glass-border);">
+                        <input type="text" value="${(mem.story || '').replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'story', this.value)" placeholder="Short memory caption / story" class="px-3 py-1.5 rounded-lg border bg-white/95 dark:bg-black/30 text-xs" style="border-color: var(--glass-border);">
                     </div>
-                    <input type="text" value="${(mem.story || '').replace(/"/g, '&quot;')}" oninput="updateStudioMemoryField(${idx}, 'story', this.value)" placeholder="Short memory caption / story" class="w-full px-3 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
                 </div>
             `).join('');
+
+            if (container) container.innerHTML = cardsHTML;
+            if (inlineContainer) inlineContainer.innerHTML = cardsHTML;
+            lucide.createIcons();
         }
 
-        function updateStudioMemoryField(idx, field, value) {
+        async function handleStudioMemoryFileUpload(event, idx) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+                const compactJpeg = await compressUploadedImage(file, 260, 0.62);
+                updateStudioMemoryField(idx, 'image', compactJpeg, true);
+                showToast("📸", `Uploaded "${file.name}" & embedded in share link!`);
+            } catch (err) {
+                showToast("⚠️", "Could not process image. Please try another JPG/PNG.");
+            }
+        }
+
+        function updateStudioMemoryField(idx, field, value, reRenderList = false) {
             if (!memoriesData[idx]) return;
             memoriesData[idx][field] = value;
-            if (field === 'title') {
-                memoriesData[idx].fallback = `https://placehold.co/600x450/fde68a/78350f?text=${encodeURIComponent(value || 'Memory')}`;
-            }
             renderPolaroids();
-            updateShareURLPreview();
+            if (reRenderList) {
+                renderStudioMemoriesList();
+            } else {
+                updateShareURLPreview();
+            }
         }
 
         function addStudioMemoryCard() {
-            const preset = presetMemoryPhotos[memoriesData.length % presetMemoryPhotos.length];
             const rotations = ["-2.5deg", "2deg", "-1.5deg", "2.8deg"];
+            const preset = presetMemoryPhotos[memoriesData.length % presetMemoryPhotos.length];
             memoriesData.push({
-                title: "Unforgettable Day",
+                title: `Special Moment #${memoriesData.length + 1}`,
                 date: "December 2026",
-                location: "Celebration Spot",
-                rotation: rotations[memoriesData.length % rotations.length],
+                location: "Celebration",
                 image: preset.url,
-                fallback: "https://placehold.co/600x450/fde68a/78350f?text=Unforgettable+Day",
-                story: "Another golden memory added to your birthday scrapbook!"
+                fallback: preset.url,
+                story: "Another unforgettable birthday highlight!",
+                rotation: rotations[memoriesData.length % rotations.length]
             });
             renderPolaroids();
             renderStudioMemoriesList();
-            updateShareURLPreview();
+            showToast("📸", "Added new memory card!");
         }
 
         function removeStudioMemoryCard(idx) {
@@ -1537,45 +1630,60 @@
             memoriesData.splice(idx, 1);
             renderPolaroids();
             renderStudioMemoriesList();
-            updateShareURLPreview();
+        }
+
+        function selectStudioTheme(themeName, applyLive = true) {
+            appState.theme = themeName;
+            document.querySelectorAll('.studio-theme-btn').forEach(btn => {
+                if (btn.dataset.themeOpt === themeName) {
+                    btn.classList.add('border-2', 'border-pink-500', 'bg-pink-500/15', 'font-bold');
+                    btn.classList.remove('glass-panel', 'font-semibold');
+                } else {
+                    btn.classList.remove('border-2', 'border-pink-500', 'bg-pink-500/15', 'font-bold');
+                    btn.classList.add('glass-panel', 'font-semibold');
+                }
+            });
+            if (applyLive) {
+                setTheme(themeName, true);
+            } else {
+                updateShareURLPreview();
+            }
         }
 
         function renderStudioWishesList() {
             const container = document.getElementById('studio-wishes-list');
             if (!container) return;
-            container.innerHTML = wishesData.map((w, idx) => `
-                <div class="p-2.5 rounded-xl border bg-white/50 dark:bg-black/15 space-y-1.5" style="border-color: var(--glass-border);">
-                    <div class="flex items-center gap-2">
-                        <input type="text" value="${w.author.replace(/"/g, '&quot;')}" oninput="updateStudioWishField(${idx}, 'author', this.value)" placeholder="Sender Name" class="flex-1 px-2.5 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs font-semibold" style="border-color: var(--glass-border);">
-                        <input type="text" value="${w.emoji}" oninput="updateStudioWishField(${idx}, 'emoji', this.value)" maxlength="2" class="w-10 text-center px-1 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
-                        ${wishesData.length > 1 ? `<button type="button" onclick="removeStudioWishItem(${idx})" class="text-xs text-rose-500 font-bold px-1.5">✕</button>` : ''}
+            container.innerHTML = wishesData.slice(0, 6).map((w, idx) => `
+                <div class="p-2.5 rounded-xl border bg-white/75 dark:bg-slate-900/50 space-y-1.5" style="border-color: var(--glass-border);">
+                    <div class="flex items-center justify-between gap-2">
+                        <input type="text" value="${w.author.replace(/"/g, '&quot;')}" oninput="updateStudioWishField(${idx}, 'author', this.value)" placeholder="Sender Name" class="w-1/2 px-2.5 py-1 rounded-lg border bg-white/95 dark:bg-black/30 text-xs font-semibold" style="border-color: var(--glass-border);">
+                        <input type="text" value="${(w.relation || '').replace(/"/g, '&quot;')}" oninput="updateStudioWishField(${idx}, 'relation', this.value)" placeholder="Tag (e.g. Bestie)" class="w-1/3 px-2.5 py-1 rounded-lg border bg-white/95 dark:bg-black/30 text-xs" style="border-color: var(--glass-border);">
+                        ${wishesData.length > 1 ? `<button type="button" onclick="removeStudioWishItem(${idx})" class="text-xs text-rose-500 font-bold px-1">✕</button>` : ''}
                     </div>
-                    <input type="text" value="${w.message.replace(/"/g, '&quot;')}" oninput="updateStudioWishField(${idx}, 'message', this.value)" placeholder="Birthday wish message..." class="w-full px-2.5 py-1.5 rounded-lg border bg-white/80 dark:bg-black/25 text-xs" style="border-color: var(--glass-border);">
+                    <input type="text" value="${w.message.replace(/"/g, '&quot;')}" oninput="updateStudioWishField(${idx}, 'message', this.value)" placeholder="Birthday wish message..." class="w-full px-2.5 py-1 rounded-lg border bg-white/95 dark:bg-black/30 text-xs" style="border-color: var(--glass-border);">
                 </div>
             `).join('');
         }
 
-        function updateStudioWishField(idx, field, value) {
+        function updateStudioWishField(idx, field, val) {
             if (!wishesData[idx]) return;
-            wishesData[idx][field] = value;
+            wishesData[idx][field] = val;
             renderWishWall();
-            updateShareURLPreview();
         }
 
         function addStudioWishItem() {
             wishesData.push({
                 id: Date.now(),
-                author: "Bestie",
-                relation: "VIP Guest",
-                message: "Wishing you the happiest birthday filled with joy and magic!",
+                author: "Celebration Friend",
+                relation: "Best Wishes",
+                message: "Wishing you the happiest birthday filled with joy and laughter!",
                 emoji: "🥳",
-                likes: 8,
+                likes: 5,
                 liked: false,
                 color: "from-amber-400 to-pink-500"
             });
             renderWishWall();
             renderStudioWishesList();
-            updateShareURLPreview();
         }
 
         function removeStudioWishItem(idx) {
@@ -1583,136 +1691,19 @@
             wishesData.splice(idx, 1);
             renderWishWall();
             renderStudioWishesList();
-            updateShareURLPreview();
-        }
-
-        function selectStudioTheme(themeName, applyImmediately = true) {
-            appState.theme = themeName;
-            document.querySelectorAll('.studio-theme-btn').forEach(btn => {
-                if (btn.dataset.themeOpt === themeName) {
-                    btn.classList.add('bg-pink-500/15', 'border-pink-500');
-                    btn.classList.remove('glass-panel');
-                } else {
-                    btn.classList.remove('bg-pink-500/15', 'border-pink-500');
-                    btn.classList.add('glass-panel');
-                }
-            });
-            if (applyImmediately) setTheme(themeName, true);
-            updateShareURLPreview();
-        }
-
-        // --- QUICK SINGLE POLAROID MEMORY EDITOR MODAL ---
-        function openMemoryEditorModal(index) {
-            const modal = document.getElementById('memory-editor-modal');
-            const heading = document.getElementById('mem-modal-heading');
-            const deleteBtn = document.getElementById('mem-delete-btn');
-            document.getElementById('mem-edit-index').value = index;
-
-            // Render preset photo strip
-            const strip = document.getElementById('preset-photo-strip');
-            strip.innerHTML = presetMemoryPhotos.map(p => `
-                <button type="button" onclick="pickPresetPhoto('${p.url}')" title="${p.label}" class="overflow-hidden rounded-lg aspect-square border-2 border-transparent hover:border-pink-500 transition">
-                    <img src="${p.url}" alt="${p.label}" class="w-full h-full object-cover">
-                </button>
-            `).join('');
-
-            if (index >= 0 && memoriesData[index]) {
-                const mem = memoriesData[index];
-                heading.textContent = "Customize Golden Memory";
-                document.getElementById('mem-edit-image').value = mem.image;
-                document.getElementById('mem-edit-title').value = mem.title;
-                document.getElementById('mem-edit-date').value = mem.date;
-                document.getElementById('mem-edit-location').value = mem.location || "";
-                document.getElementById('mem-edit-story').value = mem.story || "";
-                deleteBtn.classList.toggle('hidden', memoriesData.length <= 1);
-            } else {
-                heading.textContent = "Add New Golden Memory";
-                const defaultPreset = presetMemoryPhotos[memoriesData.length % presetMemoryPhotos.length];
-                document.getElementById('mem-edit-image').value = defaultPreset.url;
-                document.getElementById('mem-edit-title').value = "";
-                document.getElementById('mem-edit-date').value = "December 2026";
-                document.getElementById('mem-edit-location').value = "Birthday Bash";
-                document.getElementById('mem-edit-story').value = "";
-                deleteBtn.classList.add('hidden');
-            }
-
-            updateMemoryModalPreview();
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeMemoryEditorModal() {
-            const modal = document.getElementById('memory-editor-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function pickPresetPhoto(url) {
-            document.getElementById('mem-edit-image').value = url;
-            updateMemoryModalPreview();
-        }
-
-        function updateMemoryModalPreview() {
-            const url = document.getElementById('mem-edit-image').value.trim();
-            const preview = document.getElementById('mem-edit-preview');
-            preview.src = url || presetMemoryPhotos[0].url;
-            preview.onerror = () => { preview.src = "https://placehold.co/600x340/fde68a/78350f?text=Memory+Photo+Preview"; };
-        }
-
-        function saveSingleMemoryEdit(e) {
-            e.preventDefault();
-            const idx = parseInt(document.getElementById('mem-edit-index').value, 10);
-            const title = document.getElementById('mem-edit-title').value.trim() || "Golden Moment";
-            const date = document.getElementById('mem-edit-date').value.trim() || "Special Day";
-            const location = document.getElementById('mem-edit-location').value.trim() || "Celebration";
-            const image = document.getElementById('mem-edit-image').value.trim() || presetMemoryPhotos[0].url;
-            const story = document.getElementById('mem-edit-story').value.trim() || "A favorite moment captured forever.";
-            const rotations = ["-2.5deg", "2deg", "-1.5deg", "2.8deg"];
-
-            const entry = {
-                title,
-                date,
-                location,
-                image,
-                story,
-                rotation: idx >= 0 && memoriesData[idx] ? memoriesData[idx].rotation : rotations[memoriesData.length % rotations.length],
-                fallback: `https://placehold.co/600x450/fde68a/78350f?text=${encodeURIComponent(title)}`
-            };
-
-            if (idx >= 0 && memoriesData[idx]) {
-                memoriesData[idx] = entry;
-                showToast("📸", "Polaroid memory & share link updated!");
-            } else {
-                memoriesData.push(entry);
-                showToast("✨", "New memory added to scrapbook & share link!");
-            }
-
-            renderPolaroids();
-            closeMemoryEditorModal();
-        }
-
-        function deleteSingleMemory() {
-            const idx = parseInt(document.getElementById('mem-edit-index').value, 10);
-            if (idx >= 0 && memoriesData.length > 1) {
-                memoriesData.splice(idx, 1);
-                renderPolaroids();
-                closeMemoryEditorModal();
-                showToast("🗑️", "Memory removed & share link updated!");
-            }
         }
 
         function setCountdownPreset(mode, btnEl) {
             appState.countdownMode = mode;
-            const dtInput = document.getElementById('share-datetime-input');
             document.querySelectorAll('.preset-btn').forEach(btn => {
-                btn.classList.remove('bg-pink-500/15', 'border-pink-500', 'text-pink-600', 'dark:text-pink-300');
-                btn.classList.add('glass-panel');
+                btn.classList.remove('bg-pink-600', 'text-white', 'border-pink-600', 'font-bold', 'shadow-sm');
+                btn.classList.add('glass-panel', 'font-semibold');
             });
             if (btnEl) {
-                btnEl.classList.remove('glass-panel');
-                btnEl.classList.add('bg-pink-500/15', 'border-pink-500', 'text-pink-600', 'dark:text-pink-300');
+                btnEl.classList.add('bg-pink-600', 'text-white', 'border-pink-600', 'font-bold', 'shadow-sm');
+                btnEl.classList.remove('glass-panel', 'font-semibold');
             }
-
+            const dtInput = document.getElementById('share-datetime-input');
             if (mode === 'custom') {
                 dtInput.classList.remove('hidden');
                 if (!dtInput.value) {
@@ -1935,34 +1926,52 @@
                     synth.volume.value = -9;
                 }
 
-                const notes = [
-                    { time: "0:0:0", note: "C4", dur: "8n" }, { time: "0:0:2", note: "C4", dur: "8n" },
-                    { time: "0:1:0", note: "D4", dur: "4n" }, { time: "0:2:0", note: "C4", dur: "4n" },
-                    { time: "0:3:0", note: "F4", dur: "4n" }, { time: "1:0:0", note: "E4", dur: "2n" },
-                    { time: "1:2:0", note: "C4", dur: "8n" }, { time: "1:2:2", note: "C4", dur: "8n" },
-                    { time: "1:3:0", note: "D4", dur: "4n" }, { time: "2:0:0", note: "C4", dur: "4n" },
-                    { time: "2:1:0", note: "G4", dur: "4n" }, { time: "2:2:0", note: "F4", dur: "2n" },
-                    { time: "3:0:0", note: "C4", dur: "8n" }, { time: "3:0:2", note: "C4", dur: "8n" },
-                    { time: "3:1:0", note: "C5", dur: "4n" }, { time: "3:2:0", note: "A4", dur: "4n" },
-                    { time: "3:3:0", note: "F4", dur: "4n" }, { time: "4:0:0", note: "E4", dur: "4n" },
-                    { time: "4:1:0", note: "D4", dur: "2n" }, { time: "4:3:0", note: "Bb4", dur: "8n" },
-                    { time: "4:3:2", note: "Bb4", dur: "8n" }, { time: "5:0:0", note: "A4", dur: "4n" },
-                    { time: "5:1:0", note: "F4", dur: "4n" }, { time: "5:2:0", note: "G4", dur: "4n" },
-                    { time: "5:3:0", note: "F4", dur: "2n" }
-                ];
-
                 if (melodyLoop) {
                     melodyLoop.stop();
                     melodyLoop.dispose();
                 }
 
-                melodyLoop = new Tone.Part((time, value) => {
-                    synth.triggerAttackRelease(value.note, value.dur, time);
+                // Classic Happy Birthday melody sequence
+                const notes = [
+                    { time: "0:0:0", note: "C4", dur: "8n" },
+                    { time: "0:0:2", note: "C4", dur: "8n" },
+                    { time: "0:1:0", note: "D4", dur: "4n" },
+                    { time: "0:2:0", note: "C4", dur: "4n" },
+                    { time: "0:3:0", note: "F4", dur: "4n" },
+                    { time: "1:0:0", note: "E4", dur: "2n" },
+
+                    { time: "1:2:0", note: "C4", dur: "8n" },
+                    { time: "1:2:2", note: "C4", dur: "8n" },
+                    { time: "1:3:0", note: "D4", dur: "4n" },
+                    { time: "2:0:0", note: "C4", dur: "4n" },
+                    { time: "2:1:0", note: "G4", dur: "4n" },
+                    { time: "2:2:0", note: "F4", dur: "2n" },
+
+                    { time: "3:0:0", note: "C4", dur: "8n" },
+                    { time: "3:0:2", note: "C4", dur: "8n" },
+                    { time: "3:1:0", note: "C5", dur: "4n" },
+                    { time: "3:2:0", note: "A4", dur: "4n" },
+                    { time: "3:3:0", note: "F4", dur: "4n" },
+                    { time: "4:0:0", note: "E4", dur: "4n" },
+                    { time: "4:1:0", note: "D4", dur: "2n" },
+
+                    { time: "4:3:0", note: "Bb4", dur: "8n" },
+                    { time: "4:3:2", note: "Bb4", dur: "8n" },
+                    { time: "5:0:0", note: "A4", dur: "4n" },
+                    { time: "5:1:0", note: "F4", dur: "4n" },
+                    { time: "5:2:0", note: "G4", dur: "4n" },
+                    { time: "5:3:0", note: "F4", dur: "2n" }
+                ];
+
+                melodyLoop = new Tone.Part((time, val) => {
+                    if (synth) synth.triggerAttackRelease(val.note, val.dur, time);
                 }, notes);
 
                 melodyLoop.loop = true;
                 melodyLoop.loopEnd = "6:2:0";
-                Tone.Transport.bpm.value = 108;
+                Tone.Transport.bpm.value = 112;
+                Tone.Transport.stop();
+                Tone.Transport.position = 0;
                 melodyLoop.start(0);
                 Tone.Transport.start();
 
@@ -1970,8 +1979,118 @@
                 if (icon) icon.setAttribute('data-lucide', 'volume-2');
                 if (label) label.textContent = 'Pause Song';
                 lucide.createIcons();
-            } catch (e) {
-                console.warn("Audio autoplay waiting for user gesture:", e);
+            } catch (err) {
+                console.warn("Audio playback requires user interaction:", err);
+            }
+        }
+
+        // --- QUICK SINGLE POLAROID MEMORY EDITOR ---
+        function openMemoryEditorModal(index) {
+            const modal = document.getElementById('memory-editor-modal');
+            const heading = document.getElementById('mem-modal-heading');
+            const deleteBtn = document.getElementById('mem-delete-btn');
+            document.getElementById('mem-edit-index').value = index;
+
+            const presetStrip = document.getElementById('preset-photo-strip');
+            if (presetStrip) {
+                presetStrip.innerHTML = presetMemoryPhotos.map(p => `
+                    <button type="button" onclick="selectPresetMemoryPhoto('${p.url}')" title="${p.label}" class="rounded-lg overflow-hidden aspect-[4/3] border border-pink-400/40 hover:scale-105 transition">
+                        <img src="${p.url}" alt="${p.label}" class="w-full h-full object-cover">
+                    </button>
+                `).join('');
+            }
+
+            if (index >= 0 && memoriesData[index]) {
+                const mem = memoriesData[index];
+                heading.textContent = "Customize Golden Memory";
+                document.getElementById('mem-edit-image').value = mem.image;
+                document.getElementById('mem-edit-file').value = "";
+                document.getElementById('mem-edit-title').value = mem.title;
+                document.getElementById('mem-edit-date').value = mem.date;
+                document.getElementById('mem-edit-location').value = mem.location || "";
+                document.getElementById('mem-edit-story').value = mem.story || "";
+                deleteBtn.classList.toggle('hidden', memoriesData.length <= 1);
+            } else {
+                heading.textContent = "Add New Golden Memory";
+                const defaultPreset = presetMemoryPhotos[memoriesData.length % presetMemoryPhotos.length];
+                document.getElementById('mem-edit-image').value = defaultPreset.url;
+                document.getElementById('mem-edit-file').value = "";
+                document.getElementById('mem-edit-title').value = "";
+                document.getElementById('mem-edit-date').value = "December 2026";
+                document.getElementById('mem-edit-location').value = "Birthday Bash";
+                document.getElementById('mem-edit-story').value = "";
+                deleteBtn.classList.add('hidden');
+            }
+
+            updateMemoryModalPreview();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeMemoryEditorModal() {
+            const modal = document.getElementById('memory-editor-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectPresetMemoryPhoto(url) {
+            document.getElementById('mem-edit-image').value = url;
+            updateMemoryModalPreview();
+        }
+
+        async function handleSingleMemoryFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+                const compactJpeg = await compressUploadedImage(file, 260, 0.62);
+                document.getElementById('mem-edit-image').value = compactJpeg;
+                updateMemoryModalPreview();
+                showToast("📸", `Uploaded "${file.name}" for this Polaroid!`);
+            } catch (err) {
+                showToast("⚠️", "Could not read image. Please pick a valid JPG or PNG.");
+            }
+        }
+
+        function updateMemoryModalPreview() {
+            const preview = document.getElementById('mem-edit-preview');
+            const imgVal = document.getElementById('mem-edit-image').value;
+            if (preview && imgVal) preview.src = imgVal;
+        }
+
+        function saveSingleMemoryEdit(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('mem-edit-index').value, 10);
+            const rotations = ["-2.5deg", "2deg", "-1.5deg", "2.8deg"];
+            const updatedMem = {
+                title: document.getElementById('mem-edit-title').value.trim() || "Birthday Moment",
+                date: document.getElementById('mem-edit-date').value.trim() || "Special Day",
+                location: document.getElementById('mem-edit-location').value.trim() || "Celebration",
+                image: document.getElementById('mem-edit-image').value || presetMemoryPhotos[0].url,
+                fallback: presetMemoryPhotos[0].url,
+                story: document.getElementById('mem-edit-story').value.trim() || "Captured forever in the birthday scrapbook.",
+                rotation: idx >= 0 && memoriesData[idx] ? memoriesData[idx].rotation : rotations[memoriesData.length % rotations.length]
+            };
+
+            if (idx >= 0 && memoriesData[idx]) {
+                memoriesData[idx] = updatedMem;
+                showToast("✨", "Memory updated & added to share link!");
+            } else {
+                memoriesData.push(updatedMem);
+                showToast("📸", "New Golden Memory added!");
+            }
+
+            renderPolaroids();
+            closeMemoryEditorModal();
+        }
+
+        function deleteSingleMemory() {
+            const idx = parseInt(document.getElementById('mem-edit-index').value, 10);
+            if (idx >= 0 && memoriesData.length > 1) {
+                memoriesData.splice(idx, 1);
+                renderPolaroids();
+                closeMemoryEditorModal();
+                showToast("🗑️", "Memory removed from scrapbook.");
             }
         }
 
